@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Tutorial Jester Project</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #f7f7f8; --surface: #ffffff; --border: #e4e4e7;
+    --text: #18181b; --muted: #71717a;
+    --accent: #2563eb; --accent-hover: #1d4ed8;
+    --danger: #dc2626; --radius: 10px;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  header {
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 20;
+  }
+  .header-inner {
+    max-width: 1080px; margin: 0 auto; padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+  .brand span { color: var(--muted); font-weight: 400; }
+  .header-links { display: flex; gap: 18px; }
+  .header-links a {
+    font-size: 13px; color: var(--muted); text-decoration: none;
+    transition: color .15s;
+  }
+  .header-links a:hover { color: var(--text); }
+  main { max-width: 1080px; margin: 0 auto; padding: 32px 24px 64px; }
+  .page-head {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 16px; margin-bottom: 24px; flex-wrap: wrap;
+  }
+  .page-title {
+    font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 4px;
+  }
+  .page-subtitle { font-size: 14px; color: var(--muted); }
+  .count-badge {
+    font-size: 12px; font-weight: 600; color: var(--accent);
+    background: #eff6ff; border: 1px solid #bfdbfe;
+    padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+  }
+  .layout {
+    display: grid; grid-template-columns: 380px 1fr;
+    gap: 24px; align-items: start;
+  }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 22px;
+  }
+  .card h2 {
+    font-size: 14px; font-weight: 600; margin-bottom: 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .card h2 .dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+  }
+  .form-card { position: sticky; top: 84px; }
+  .field { margin-bottom: 14px; }
+  .field label {
+    display: block; font-size: 12px; font-weight: 600;
+    margin-bottom: 6px; color: #3f3f46;
+    text-transform: uppercase; letter-spacing: 0.03em;
+  }
+  .field input,
+  .field textarea {
+    width: 100%; padding: 10px 12px; font-size: 14px; font-family: inherit;
+    color: var(--text); background: #fff;
+    border: 1px solid var(--border); border-radius: 8px; outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .field input:focus,
+  .field textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+  }
+  .field textarea { resize: vertical; min-height: 84px; }
+  .field .hint { font-size: 11px; color: var(--muted); margin-top: 5px; }
+  .form-row {
+    display: grid; grid-template-columns: 72px 1fr; gap: 10px;
+  }
+  .upload-box {
+    border: 1.5px dashed var(--border); border-radius: 10px;
+    padding: 22px 16px; text-align: center; cursor: pointer;
+    transition: border-color .15s, background .15s; background: #fafafa;
+  }
+  .upload-box:hover,
+  .upload-box.dragover {
+    border-color: var(--accent); background: #f0f6ff;
+  }
+  .upload-box input[type="file"] { display: none; }
+  .upload-box .upload-icon {
+    width: 36px; height: 36px; margin: 0 auto 8px; color: var(--muted);
+  }
+  .upload-box .upload-text {
+    font-size: 12px; color: var(--muted); line-height: 1.4;
+  }
+  .upload-box .upload-text strong { color: var(--accent); font-weight: 600; }
+  .img-preview {
+    margin-top: 10px; position: relative; display: none;
+    border-radius: 10px; overflow: hidden;
+    border: 1px solid var(--border); background: #f4f4f5;
+  }
+  .img-preview.show { display: block; }
+  .img-preview img {
+    width: 100%; display: block; max-height: 280px;
+    object-fit: contain; background: #f4f4f5;
+  }
+  .img-preview .remove-img {
+    position: absolute; top: 8px; right: 8px;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: rgba(0,0,0,.65); border: none; color: #fff;
+    cursor: pointer; display: grid; place-items: center;
+    transition: background .15s;
+  }
+  .img-preview .remove-img:hover { background: rgba(0,0,0,.85); }
+  .img-preview .remove-img svg { width: 13px; height: 13px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 8px; padding: 10px 18px; font-size: 13px; font-weight: 600;
+    border-radius: 8px; cursor: pointer; border: none;
+    transition: background .15s; white-space: nowrap;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-outline {
+    background: #fff; color: var(--text); border: 1px solid var(--border);
+  }
+  .btn-outline:hover { background: #f4f4f5; }
+  .btn-full { width: 100%; }
+  .form-actions { display: flex; gap: 8px; margin-top: 6px; }
+  .list-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .list-header h2 { margin-bottom: 0; }
+  .step-list { display: grid; gap: 10px; }
+  .step-item {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 14px; background: #fff;
+    border: 1px solid var(--border); border-radius: 10px;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .step-item:hover {
+    border-color: #cbd5e1; box-shadow: 0 2px 8px rgba(0,0,0,.04);
+  }
+  .step-thumb {
+    width: 56px; height: 72px; flex-shrink: 0;
+    border-radius: 8px; background: #f4f4f5;
+    border: 1px solid var(--border); overflow: hidden;
+    display: grid; place-items: center;
+    color: var(--muted); font-size: 10px; text-align: center;
+  }
+  .step-thumb img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .step-body { flex: 1; min-width: 0; }
+  .step-body .num {
+    display: inline-block; font-size: 11px; font-weight: 700;
+    color: var(--accent); background: #eff6ff;
+    padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
+  }
+  .step-body h3 {
+    font-size: 14px; font-weight: 600; margin-bottom: 3px;
+    word-break: break-word; line-height: 1.4;
+  }
+  .step-body p {
+    font-size: 12px; color: var(--muted); line-height: 1.5;
+    word-break: break-word;
+  }
+  .step-actions { display: flex; gap: 6px; flex-shrink: 0; }
+  .icon-btn {
+    width: 30px; height: 30px; border-radius: 7px;
+    border: 1px solid var(--border); background: #fff;
+    color: var(--muted); cursor: pointer;
+    display: grid; place-items: center;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .icon-btn:hover { background: #f4f4f5; color: var(--text); }
+  .icon-btn.danger:hover {
+    background: #fef2f2; color: var(--danger); border-color: #fecaca;
+  }
+  .icon-btn svg { width: 14px; height: 14px; }
+  .empty {
+    text-align: center; padding: 48px 20px;
+    color: var(--muted); font-size: 13px;
+    border: 1.5px dashed var(--border); border-radius: 10px;
+    background: #fafafa;
+  }
+  .empty svg {
+    width: 32px; height: 32px; margin-bottom: 10px; color: #d4d4d8;
+  }
+  .toast {
+    position: fixed; bottom: 24px; left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #18181b; color: #fff;
+    padding: 10px 18px; border-radius: 8px;
+    font-size: 13px; font-weight: 500;
+    opacity: 0; transition: transform .25s, opacity .25s;
+    z-index: 100; box-shadow: 0 8px 24px rgba(0,0,0,.2);
+  }
+  .toast.show {
+    transform: translateX(-50%) translateY(0); opacity: 1;
+  }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+    .form-card { position: static; }
+  }
+  @media (max-width: 600px) {
+    .header-inner, main { padding-left: 16px; padding-right: 16px; }
+    .step-item { flex-wrap: wrap; }
+    .step-actions { width: 100%; justify-content: flex-end; }
+    .form-row { grid-template-columns: 1fr; }
+    .page-title { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">Jester Project <span>/ admin tutorial</span></div>
+    <div class="header-links">
+      <a href="/">Home</a>
+      <a href="/tutorial.html">Lihat Tutorial</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">Kelola Tutorial</h1>
+      <p class="page-subtitle">Atur langkah dan foto tutorial di sini.</p>
+    </div>
+    <span class="count-badge" id="countBadge">0 langkah</span>
+  </div>
+
+  <div class="layout">
+    <div class="card form-card">
+      <h2><span class="dot"></span><span id="formTitle">Tambah Langkah</span></h2>
+      <form id="stepForm">
+        <input type="hidden" id="editId">
+        <div class="form-row">
+          <div class="field">
+            <label for="stepNum">No.</label>
+            <input type="number" id="stepNum" min="1" value="1" required>
+          </div>
+          <div class="field">
+            <label for="stepTitle">Judul</label>
+            <input type="text" id="stepTitle" placeholder="Download file APK" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="stepDesc">Deskripsi</label>
+          <textarea id="stepDesc" placeholder="Jelaskan langkah ini secara singkat..." required></textarea>
+        </div>
+        <div class="field">
+          <label>Foto</label>
+          <div class="upload-box" id="uploadBox">
+            <input type="file" id="fileInput" accept="image/*">
+            <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <div class="upload-text">Klik untuk <strong>pilih foto</strong><br>atau drag & drop</div>
+          </div>
+          <div class="img-preview" id="imgPreview">
+            <img id="previewImg" alt="Preview">
+            <button type="button" class="remove-img" id="removeImg" title="Hapus foto">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+          <div class="hint">Maks 2 MB. Disarankan di bawah 500 KB.</div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-full" id="submitBtn">Simpan Langkah</button>
+          <button type="button" class="btn btn-outline" id="cancelBtn" style="display:none;">Batal</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="list-header">
+        <h2><span class="dot"></span>Daftar Langkah</h2>
+      </div>
+      <div class="step-list" id="stepList"></div>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const STORAGE_KEY = 'jester_tutorial_steps';
+  const form = document.getElementById('stepForm');
+  const editIdInput = document.getElementById('editId');
+  const stepNum = document.getElementById('stepNum');
+  const stepTitle = document.getElementById('stepTitle');
+  const stepDesc = document.getElementById('stepDesc');
+  const formTitle = document.getElementById('formTitle');
+  const submitBtn = document.getElementById('submitBtn');
+  const cancelBtn = document.getElementById('cancelBtn');
+  const stepList = document.getElementById('stepList');
+  const toast = document.getElementById('toast');
+  const countBadge = document.getElementById('countBadge');
+  const uploadBox = document.getElementById('uploadBox');
+  const fileInput = document.getElementById('fileInput');
+  const imgPreview = document.getElementById('imgPreview');
+  const previewImg = document.getElementById('previewImg');
+  const removeImg = document.getElementById('removeImg');
+
+  const DEFAULT_STEPS = [
+    { id: 1, num: 1, title: "Download file APK", desc: "Tekan tombol Download APK di halaman utama, lalu tunggu hingga file selesai diunduh.", image: "" },
+    { id: 2, num: 2, title: "Buka file yang diunduh", desc: "Buka notifikasi atau aplikasi File Manager, lalu ketuk file Jester-Project-v42.0.5.apk.", image: "" },
+    { id: 3, num: 3, title: "Izinkan instalasi", desc: "Jika muncul peringatan, aktifkan \"Install from unknown sources\" / \"Izinkan dari sumber ini\".", image: "" },
+    { id: 4, num: 4, title: "Instal dan buka", desc: "Tekan Install, tunggu proses selesai, lalu buka aplikasi Jester Project dari layar utama.", image: "" }
+  ];
+
+  function loadSteps() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const data = JSON.parse(raw);
+        if (Array.isArray(data) && data.length) return data;
+      }
+    } catch (e) {}
+    return JSON.parse(JSON.stringify(DEFAULT_STEPS));
+  }
+
+  function saveSteps(steps) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(steps));
+    } catch (e) {
+      showToast('Penyimpanan penuh. Coba foto lebih kecil.');
+    }
+  }
+
+  let steps = loadSteps();
+  let currentImage = '';
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2200);
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  uploadBox.addEventListener('click', () => fileInput.click());
+  uploadBox.addEventListener('dragover', e => {
+    e.preventDefault(); uploadBox.classList.add('dragover');
+  });
+  uploadBox.addEventListener('dragleave', () => uploadBox.classList.remove('dragover'));
+  uploadBox.addEventListener('drop', e => {
+    e.preventDefault(); uploadBox.classList.remove('dragover');
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+  });
+  fileInput.addEventListener('change', e => {
+    if (e.target.files && e.target.files[0]) handleFile(e.target.files[0]);
+  });
+
+  function handleFile(file) {
+    if (!file.type.startsWith('image/')) {
+      showToast('File harus berupa gambar'); return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+      showToast('Ukuran foto maksimal 2 MB'); return;
+    }
+    const reader = new FileReader();
+    reader.onload = e => {
+      currentImage = e.target.result;
+      previewImg.src = currentImage;
+      imgPreview.classList.add('show');
+    };
+    reader.readAsDataURL(file);
+  }
+
+  removeImg.addEventListener('click', () => {
+    currentImage = '';
+    previewImg.src = '';
+    imgPreview.classList.remove('show');
+    fileInput.value = '';
+  });
+
+  function renderList() {
+    stepList.innerHTML = '';
+    countBadge.textContent = `${steps.length} langkah`;
+
+    if (!steps.length) {
+      stepList.innerHTML = `
+        <div class="empty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <line x1="9" y1="9" x2="15" y2="9"/>
+            <line x1="9" y1="13" x2="15" y2="13"/>
+            <line x1="9" y1="17" x2="12" y2="17"/>
+          </svg>
+          Belum ada langkah. Tambahkan yang pertama di form sebelah kiri.
+        </div>`;
+      return;
+    }
+
+    const sorted = [...steps].sort((a, b) => a.num - b.num);
+    sorted.forEach(step => {
+      const item = document.createElement('div');
+      item.className = 'step-item';
+      item.innerHTML = `
+        <div class="step-thumb">
+          ${step.image ? `<img src="${step.image}" alt="" onerror="this.style.display='none';this.parentNode.textContent='No img'">` : 'No img'}
+        </div>
+        <div class="step-body">
+          <span class="num">Langkah ${step.num}</span>
+          <h3>${escapeHtml(step.title)}</h3>
+          <p>${escapeHtml(step.desc)}</p>
+        </div>
+        <div class="step-actions">
+          <button class="icon-btn" data-edit="${step.id}" title="Edit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          </button>
+          <button class="icon-btn danger" data-del="${step.id}" title="Hapus">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          </button>
+        </div>
+      `;
+      stepList.appendChild(item);
+    });
+
+    stepList.querySelectorAll('[data-edit]').forEach(btn => {
+      btn.addEventListener('click', () => editStep(btn.dataset.edit));
+    });
+    stepList.querySelectorAll('[data-del]').forEach(btn => {
+      btn.addEventListener('click', () => deleteStep(btn.dataset.del));
+    });
+  }
+
+  function resetForm() {
+    editIdInput.value = '';
+    stepNum.value = steps.length ? Math.max(...steps.map(s => s.num)) + 1 : 1;
+    stepTitle.value = '';
+    stepDesc.value = '';
+    currentImage = '';
+    previewImg.src = '';
+    imgPreview.classList.remove('show');
+    fileInput.value = '';
+    formTitle.textContent = 'Tambah Langkah';
+    submitBtn.textContent = 'Simpan Langkah';
+    cancelBtn.style.display = 'none';
+  }
+
+  function editStep(id) {
+    const step = steps.find(s => String(s.id) === String(id));
+    if (!step) return;
+    editIdInput.value = step.id;
+    stepNum.value = step.num;
+    stepTitle.value = step.title;
+    stepDesc.value = step.desc;
+    currentImage = step.image || '';
+    if (currentImage) {
+      previewImg.src = currentImage;
+      imgPreview.classList.add('show');
+    } else {
+      imgPreview.classList.remove('show');
+    }
+    formTitle.textContent = 'Edit Langkah';
+    submitBtn.textContent = 'Simpan Perubahan';
+    cancelBtn.style.display = 'inline-flex';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function deleteStep(id) {
+    if (!confirm('Hapus langkah ini?')) return;
+    steps = steps.filter(s => String(s.id) !== String(id));
+    saveSteps(steps);
+    renderList();
+    resetForm();
+    showToast('Langkah dihapus');
+  }
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const data = {
+      num: parseInt(stepNum.value, 10) || 1,
+      title: stepTitle.value.trim(),
+      desc: stepDesc.value.trim(),
+      image: currentImage
+    };
+    if (!data.title || !data.desc) {
+      showToast('Judul dan deskripsi wajib diisi'); return;
+    }
+    const editId = editIdInput.value;
+    if (editId) {
+      const idx = steps.findIndex(s => String(s.id) === String(editId));
+      if (idx !== -1) steps[idx] = { ...steps[idx], ...data };
+      showToast('Langkah diperbarui');
+    } else {
+      const newId = steps.length ? Math.max(...steps.map(s => s.id)) + 1 : 1;
+      steps.push({ id: newId, ...data });
+      showToast('Langkah ditambahkan');
+    }
+    saveSteps(steps);
+    renderList();
+    resetForm();
+  });
+
+  cancelBtn.addEventListener('click', resetForm);
+  renderList();
+  resetForm();
+</script>
+</body>
+</html>
