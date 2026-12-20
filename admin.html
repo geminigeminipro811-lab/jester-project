@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin — Tutorial Jester Project</title>
+<title>Admin Tutorial — Jester Project</title>
 <style>
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  [hidden] { display: none !important; }
 
   :root {
     --bg: #f4f6f9;
@@ -83,7 +84,6 @@
     flex-direction: column;
   }
 
-  /* Header */
   header {
     background: var(--header-bg);
     backdrop-filter: blur(12px);
@@ -104,42 +104,10 @@
     gap: 12px;
   }
 
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--text);
-    text-decoration: none;
-    white-space: nowrap;
-  }
-
-  .brand-mark {
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
-    background: linear-gradient(135deg, #2563eb, #3b82f6);
-    color: #fff;
-    display: grid;
-    place-items: center;
-    font-size: 14px;
-    font-weight: 800;
-    flex-shrink: 0;
-    box-shadow: 0 4px 10px -2px rgba(37, 99, 235, 0.45);
-  }
-
-  .brand-sub {
-    color: var(--muted);
-    font-weight: 500;
-  }
-
-  .header-links {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); text-decoration: none; white-space: nowrap; }
+  .brand-mark { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #2563eb, #3b82f6); color: #fff; display: grid; place-items: center; font-size: 14px; font-weight: 800; flex-shrink: 0; box-shadow: 0 4px 10px -2px rgba(37, 99, 235, 0.45); }
+  .brand-sub { color: var(--muted); font-weight: 500; }
+  .header-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
   .nav-pill {
     display: inline-flex;
@@ -147,6 +115,7 @@
     gap: 6px;
     font-size: 13px;
     font-weight: 500;
+    font-family: inherit;
     color: var(--text-secondary);
     text-decoration: none;
     padding: 6px 12px;
@@ -154,36 +123,70 @@
     border: 1px solid var(--border);
     background: var(--surface);
     white-space: nowrap;
+    cursor: pointer;
     transition: background .15s, color .15s, border-color .15s;
   }
 
-  .nav-pill:hover {
-    background: var(--surface-hover);
-    color: var(--text);
-    border-color: var(--border-strong);
-  }
-
-  .nav-pill--quiet {
-    border-color: transparent;
-    background: transparent;
-  }
-
-  .nav-pill--quiet:hover {
-    background: var(--surface-hover);
-    border-color: var(--border);
-  }
-
+  .nav-pill:hover { background: var(--surface-hover); color: var(--text); border-color: var(--border-strong); }
+  .nav-pill--quiet { border-color: transparent; background: transparent; }
+  .nav-pill--danger:hover { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-border); }
   .nav-pill svg { width: 14px; height: 14px; }
 
-  /* Main */
-  main {
-    width: 100%;
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 28px 20px 56px;
-    flex: 1;
+  main { width: 100%; max-width: 1080px; margin: 0 auto; padding: 28px 20px 56px; flex: 1; }
+
+  /* Migration banner */
+  .migration-box {
+    margin-bottom: 18px;
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--text);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .migration-info { flex: 1; min-width: 220px; }
+  .migration-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+  /* Login screen */
+  .auth-wrap { max-width: 420px; margin: 40px auto; }
+  .auth-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    box-shadow: var(--shadow-md);
+  }
+  .auth-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+    margin-bottom: 16px;
+  }
+  .auth-icon svg { width: 22px; height: 22px; }
+  .auth-card h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 4px; }
+  .auth-sub { font-size: 13.5px; color: var(--muted); margin-bottom: 18px; }
+  .alert-box {
+    margin-bottom: 14px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 12.5px;
+    background: var(--danger-soft);
+    border: 1px solid var(--danger-border);
+    color: var(--danger);
   }
 
+  /* Dashboard */
   .page-head {
     display: flex;
     align-items: flex-end;
@@ -192,7 +195,6 @@
     flex-wrap: wrap;
     margin-bottom: 18px;
   }
-
   .page-pill {
     display: inline-flex;
     align-items: center;
@@ -206,35 +208,16 @@
     border-radius: 999px;
     margin-bottom: 10px;
   }
+  .page-pill-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .page-title { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; margin-bottom: 4px; }
+  .page-subtitle { font-size: 14px; color: var(--muted); }
 
-  .page-pill-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--accent);
-  }
-
-  .page-title {
-    font-size: 26px;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.2;
-    margin-bottom: 4px;
-  }
-
-  .page-subtitle {
-    font-size: 14px;
-    color: var(--muted);
-  }
-
-  /* Summary stats bar */
   .stats-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 12px;
     margin-bottom: 22px;
   }
-
   .stat-card {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -243,57 +226,14 @@
     box-shadow: var(--shadow-sm);
     min-width: 0;
   }
+  .stat-label { font-size: 11.5px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+  .stat-value { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .stat-value--sm { font-size: 14.5px; font-weight: 700; }
+  .stat-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-  .stat-label {
-    font-size: 11.5px;
-    font-weight: 600;
-    color: var(--muted);
-    margin-bottom: 4px;
-  }
-
-  .stat-value {
-    font-size: 20px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    color: var(--text);
-    line-height: 1.2;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .stat-value--sm {
-    font-size: 15px;
-    font-weight: 700;
-  }
-
-  .stat-sub {
-    font-size: 11px;
-    color: var(--muted);
-    margin-top: 2px;
-  }
-
-  .storage-bar {
-    height: 5px;
-    background: var(--border);
-    border-radius: 999px;
-    overflow: hidden;
-    margin-top: 8px;
-  }
-
-  .storage-fill {
-    height: 100%;
-    width: 0%;
-    background: var(--accent);
-    border-radius: 999px;
-    transition: width .25s ease, background .2s ease;
-  }
-
-  .storage-fill.warn { background: var(--warn); }
-  .storage-fill.danger { background: var(--danger); }
-
-  /* Two-column layout */
   .layout {
     display: grid;
-    grid-template-columns: 380px minmax(0, 1fr);
+    grid-template-columns: 390px minmax(0, 1fr);
     gap: 24px;
     align-items: start;
   }
@@ -305,75 +245,25 @@
     padding: 22px;
     box-shadow: var(--shadow-sm);
   }
-
-  .form-card {
-    position: sticky;
-    top: 82px;
-    box-shadow: var(--shadow-md);
-  }
+  .form-card { position: sticky; top: 82px; box-shadow: var(--shadow-md); }
 
   .card-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
+    flex-wrap: wrap;
     margin-bottom: 18px;
     padding-bottom: 14px;
     border-bottom: 1px solid var(--border);
   }
+  .card-title { font-size: 14.5px; font-weight: 700; color: var(--text); display: inline-flex; align-items: center; gap: 8px; }
+  .card-title .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+  .edit-pill { font-size: 11px; font-weight: 700; color: var(--warn); background: var(--warn-soft); border: 1px solid var(--warn-border); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .count-badge { font-size: 12px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-border); padding: 3px 10px; border-radius: 999px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
-  .card-title {
-    font-size: 14.5px;
-    font-weight: 700;
-    color: var(--text);
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .card-title .dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--accent);
-    flex-shrink: 0;
-  }
-
-  .edit-pill {
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--warn);
-    background: var(--warn-soft);
-    border: 1px solid var(--warn-border);
-    padding: 2px 8px;
-    border-radius: 999px;
-    white-space: nowrap;
-  }
-
-  .edit-pill[hidden] { display: none; }
-
-  .count-badge {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--accent);
-    background: var(--accent-soft);
-    border: 1px solid var(--accent-border);
-    padding: 3px 10px;
-    border-radius: 999px;
-    white-space: nowrap;
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* Form controls */
   .field { margin-bottom: 15px; }
-
-  .label-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 6px;
-  }
-
+  .label-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
   .field label {
     display: block;
     font-size: 11.5px;
@@ -383,17 +273,10 @@
     letter-spacing: 0.04em;
     margin-bottom: 6px;
   }
-
   .label-row label { margin-bottom: 0; }
+  .char-count { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
-  .char-count {
-    font-size: 11px;
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .field input,
-  .field textarea {
+  .field input, .field textarea {
     width: 100%;
     padding: 10px 12px;
     font-size: 14px;
@@ -405,156 +288,45 @@
     outline: none;
     transition: border-color .15s, box-shadow .15s, background .15s;
   }
-
-  .field input::placeholder,
-  .field textarea::placeholder {
-    color: var(--muted);
-    opacity: 0.78;
-  }
-
-  .field input:focus,
-  .field textarea:focus {
+  .field input:focus, .field textarea:focus {
     background: var(--surface);
     border-color: var(--accent);
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
   }
+  .field textarea { resize: vertical; min-height: 90px; line-height: 1.5; }
+  .field-hint { font-size: 11.5px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+  .form-row { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 10px; }
 
-  .field textarea {
-    resize: vertical;
-    min-height: 92px;
-    line-height: 1.5;
-  }
+  .url-input-row { display: flex; gap: 8px; }
+  .url-input-row input { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
 
-  .field-hint {
-    font-size: 11.5px;
-    color: var(--muted);
-    margin-top: 6px;
-    line-height: 1.4;
-  }
-
-  .form-row {
-    display: grid;
-    grid-template-columns: 76px minmax(0, 1fr);
-    gap: 10px;
-  }
-
-  /* Upload box */
   .upload-box {
     border: 1.5px dashed var(--border-strong);
     border-radius: var(--radius-md);
-    padding: 24px 16px;
+    padding: 20px 16px;
     text-align: center;
     cursor: pointer;
     background: var(--surface-soft);
     transition: border-color .15s, background .15s;
   }
-
-  .upload-box:hover,
-  .upload-box.dragover {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-  }
-
-  .upload-box[hidden] { display: none; }
+  .upload-box:hover, .upload-box.dragover { border-color: var(--accent); background: var(--accent-soft); }
+  .upload-box.uploading { opacity: 0.7; pointer-events: none; }
   .upload-box input[type="file"] { display: none; }
-
-  .upload-icon-wrap {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--accent);
-    display: grid;
-    place-items: center;
-    margin: 0 auto 10px;
-  }
-
+  .upload-icon-wrap { width: 42px; height: 42px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); color: var(--accent); display: grid; place-items: center; margin: 0 auto 8px; }
   .upload-icon-wrap svg { width: 20px; height: 20px; }
+  .upload-text { font-size: 13px; color: var(--text-secondary); line-height: 1.45; }
+  .upload-text strong { color: var(--accent); font-weight: 700; }
+  .upload-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
 
-  .upload-text {
-    font-size: 13px;
-    color: var(--text-secondary);
-    line-height: 1.45;
-  }
-
-  .upload-text strong {
-    color: var(--accent);
-    font-weight: 700;
-  }
-
-  .upload-sub {
-    font-size: 11.5px;
-    color: var(--muted);
-    margin-top: 4px;
-  }
-
-  /* Image preview */
-  .img-preview {
-    position: relative;
-    border-radius: var(--radius-md);
-    overflow: hidden;
-    border: 1px solid var(--border);
-    background: var(--screen-bg);
-  }
-
-  .img-preview[hidden] { display: none; }
-
-  .img-preview img {
-    width: 100%;
-    max-height: 290px;
-    object-fit: contain;
-    display: block;
-    cursor: zoom-in;
-  }
-
-  .preview-meta {
-    position: absolute;
-    bottom: 10px;
-    left: 10px;
-    padding: 3px 9px;
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: 600;
-    color: #fff;
-    background: rgba(2, 6, 23, 0.72);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .preview-actions {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    display: flex;
-    gap: 6px;
-  }
-
-  .preview-btn {
-    height: 30px;
-    padding: 0 10px;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    background: rgba(2, 6, 23, 0.72);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    color: #fff;
-    font-size: 11.5px;
-    font-weight: 600;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    transition: background .15s;
-  }
-
+  .img-preview { position: relative; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border); background: var(--screen-bg); }
+  .img-preview img { width: 100%; max-height: 260px; object-fit: contain; display: block; cursor: zoom-in; }
+  .preview-meta { position: absolute; bottom: 10px; left: 10px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; color: #fff; background: rgba(2, 6, 23, 0.72); border: 1px solid rgba(255, 255, 255, 0.14); }
+  .preview-actions { position: absolute; top: 10px; right: 10px; display: flex; gap: 6px; }
+  .preview-btn { height: 30px; padding: 0 10px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(2, 6, 23, 0.72); color: #fff; font-size: 11.5px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
   .preview-btn:hover { background: rgba(2, 6, 23, 0.92); }
   .preview-btn.danger:hover { background: var(--danger); border-color: var(--danger); }
   .preview-btn svg { width: 13px; height: 13px; }
 
-  /* Buttons */
   .btn {
     display: inline-flex;
     align-items: center;
@@ -569,61 +341,26 @@
     border: 1px solid transparent;
     text-decoration: none;
     white-space: nowrap;
-    transition: background .15s, border-color .15s, color .15s, transform .1s, box-shadow .15s;
+    transition: background .15s, border-color .15s, color .15s, opacity .15s;
   }
-
-  .btn:active:not(:disabled) { transform: translateY(1px); }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
   .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
-
-  .btn-primary {
-    background: var(--accent);
-    color: #fff;
-    box-shadow: 0 6px 16px -6px rgba(37, 99, 235, 0.55);
-  }
-
-  .btn-primary:hover { background: var(--accent-hover); }
-
-  .btn-outline {
-    background: var(--surface);
-    color: var(--text);
-    border-color: var(--border);
-  }
-
-  .btn-outline:hover {
-    background: var(--surface-hover);
-    border-color: var(--border-strong);
-  }
-
-  .btn-danger {
-    background: var(--danger);
-    color: #fff;
-  }
-
-  .btn-danger:hover { background: var(--danger-hover); }
-
-  .btn-sm {
-    padding: 6px 11px;
-    font-size: 12px;
-    border-radius: 8px;
-  }
-
+  .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 6px 16px -6px rgba(37, 99, 235, 0.55); }
+  .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+  .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border); }
+  .btn-outline:hover:not(:disabled) { background: var(--surface-hover); border-color: var(--border-strong); }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-danger:hover:not(:disabled) { background: var(--danger-hover); }
+  .btn-danger-outline { background: transparent; color: var(--danger); border-color: var(--danger-border); }
+  .btn-danger-outline:hover:not(:disabled) { background: var(--danger-soft); }
+  .btn-ok { background: var(--success-soft); color: var(--success); border-color: var(--success-border); }
+  .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
   .btn-sm svg { width: 14px; height: 14px; }
-  .btn-full { flex: 1; }
+  .btn-full { width: 100%; flex: 1; }
   .form-actions { display: flex; gap: 8px; margin-top: 8px; }
-  .form-actions [hidden] { display: none; }
 
-  /* List card */
-  .list-tools {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  .step-list {
-    display: grid;
-    gap: 12px;
-  }
+  .list-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .step-list { display: grid; gap: 12px; }
 
   .step-item {
     display: flex;
@@ -633,393 +370,74 @@
     background: var(--surface-soft);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
-    transition: border-color .15s, background .15s, box-shadow .15s;
+    transition: border-color .15s, background .15s;
   }
+  .step-item:hover { border-color: var(--border-strong); background: var(--surface); }
+  .step-item.is-editing { background: var(--accent-soft); border-color: var(--accent-border); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
 
-  .step-item:hover {
-    border-color: var(--border-strong);
-    background: var(--surface);
-    box-shadow: var(--shadow-sm);
-  }
-
-  .step-item.is-editing {
-    background: var(--accent-soft);
-    border-color: var(--accent-border);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
-  }
-
-  .step-thumb {
-    width: 52px;
-    height: 82px;
-    flex-shrink: 0;
-    border-radius: 10px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    overflow: hidden;
-    display: grid;
-    place-items: center;
-    color: var(--muted);
-    padding: 0;
-  }
-
-  .step-thumb.has-img {
-    background: var(--screen-bg);
-    cursor: zoom-in;
-  }
-
-  .step-thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  .thumb-empty {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 3px;
-    font-size: 9.5px;
-    font-weight: 600;
-    color: var(--muted);
-  }
-
+  .step-thumb { width: 52px; height: 82px; flex-shrink: 0; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); overflow: hidden; display: grid; place-items: center; color: var(--muted); }
+  .step-thumb.has-img { background: var(--screen-bg); cursor: zoom-in; }
+  .step-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .thumb-empty { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 9.5px; font-weight: 600; color: var(--muted); }
   .thumb-empty svg { width: 16px; height: 16px; opacity: 0.7; }
 
-  .step-body {
-    flex: 1;
-    min-width: 0;
-  }
+  .step-body { flex: 1; min-width: 0; }
+  .step-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 6px; }
+  .num-badge { font-size: 11px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-border); padding: 2px 8px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+  .photo-badge { font-size: 10.5px; font-weight: 600; padding: 2px 7px; border-radius: 999px; }
+  .photo-badge.ok { color: var(--success); background: var(--success-soft); border: 1px solid var(--success-border); }
+  .photo-badge.missing { color: var(--muted); background: var(--surface); border: 1px solid var(--border); }
+  .step-body h3 { font-size: 14.5px; font-weight: 700; margin-bottom: 3px; overflow-wrap: anywhere; line-height: 1.35; color: var(--text); }
+  .step-body p { font-size: 13px; color: var(--text-secondary); line-height: 1.48; overflow-wrap: anywhere; }
 
-  .step-badges {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-    margin-bottom: 6px;
-  }
-
-  .num-badge {
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--accent);
-    background: var(--accent-soft);
-    border: 1px solid var(--accent-border);
-    padding: 2px 8px;
-    border-radius: 999px;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .photo-badge {
-    font-size: 10.5px;
-    font-weight: 600;
-    padding: 2px 7px;
-    border-radius: 999px;
-  }
-
-  .photo-badge.ok {
-    color: var(--success);
-    background: var(--success-soft);
-    border: 1px solid var(--success-border);
-  }
-
-  .photo-badge.missing {
-    color: var(--muted);
-    background: var(--surface);
-    border: 1px solid var(--border);
-  }
-
-  .step-body h3 {
-    font-size: 14.5px;
-    font-weight: 700;
-    margin-bottom: 3px;
-    overflow-wrap: anywhere;
-    line-height: 1.35;
-    color: var(--text);
-  }
-
-  .step-body p {
-    font-size: 13px;
-    color: var(--text-secondary);
-    line-height: 1.48;
-    overflow-wrap: anywhere;
-  }
-
-  .step-actions {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-shrink: 0;
-  }
-
-  .icon-btn {
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text-secondary);
-    cursor: pointer;
-    display: grid;
-    place-items: center;
-    transition: background .15s, color .15s, border-color .15s;
-  }
-
-  .icon-btn:hover:not(:disabled) {
-    background: var(--surface-hover);
-    color: var(--text);
-    border-color: var(--border-strong);
-  }
-
+  .step-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; flex-wrap: wrap; }
+  .icon-btn { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text-secondary); cursor: pointer; display: grid; place-items: center; transition: background .15s, color .15s, border-color .15s; }
+  .icon-btn:hover:not(:disabled) { background: var(--surface-hover); color: var(--text); border-color: var(--border-strong); }
   .icon-btn:disabled { opacity: 0.32; cursor: not-allowed; }
-
-  .icon-btn.edit:hover {
-    background: var(--accent-soft);
-    color: var(--accent);
-    border-color: var(--accent-border);
-  }
-
-  .icon-btn.danger:hover {
-    background: var(--danger-soft);
-    color: var(--danger);
-    border-color: var(--danger-border);
-  }
-
+  .icon-btn.edit:hover { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+  .icon-btn.danger:hover { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-border); }
   .icon-btn svg { width: 15px; height: 15px; }
 
-  .local-note {
-    margin-top: 16px;
-    padding: 12px 14px;
-    border-radius: var(--radius-sm);
-    background: var(--surface-soft);
-    border: 1px solid var(--border);
-    display: flex;
-    align-items: flex-start;
-    gap: 9px;
-    font-size: 12px;
-    color: var(--muted);
-    line-height: 1.48;
-  }
+  .empty { text-align: center; padding: 44px 20px; color: var(--muted); font-size: 13.5px; border: 1.5px dashed var(--border-strong); border-radius: var(--radius-md); background: var(--surface-soft); }
 
-  .local-note svg {
-    width: 15px;
-    height: 15px;
-    flex-shrink: 0;
-    margin-top: 2px;
-    color: var(--accent);
-  }
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.65); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 90; opacity: 0; pointer-events: none; transition: opacity .18s ease; }
+  .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+  .modal { width: 100%; max-width: 400px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 22px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); }
+  .modal h3 { font-size: 16.5px; font-weight: 700; margin-bottom: 6px; }
+  .modal p { font-size: 13.5px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 20px; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
 
-  .empty {
-    text-align: center;
-    padding: 44px 20px;
-    color: var(--muted);
-    font-size: 13.5px;
-    border: 1.5px dashed var(--border-strong);
-    border-radius: var(--radius-md);
-    background: var(--surface-soft);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .empty-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 14px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    display: grid;
-    place-items: center;
-    color: var(--muted);
-  }
-
-  .empty-icon svg { width: 24px; height: 24px; }
-
-  /* Modal */
-  .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(2, 6, 23, 0.65);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    z-index: 90;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity .18s ease;
-  }
-
-  .modal-backdrop.open {
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  .modal {
-    width: 100%;
-    max-width: 400px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 22px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-    transform: translateY(10px) scale(0.98);
-    transition: transform .18s ease;
-  }
-
-  .modal-backdrop.open .modal {
-    transform: translateY(0) scale(1);
-  }
-
-  .modal h3 {
-    font-size: 16.5px;
-    font-weight: 700;
-    margin-bottom: 6px;
-    color: var(--text);
-  }
-
-  .modal p {
-    font-size: 13.5px;
-    color: var(--text-secondary);
-    line-height: 1.5;
-    margin-bottom: 20px;
-  }
-
-  .modal-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 8px;
-  }
-
-  /* Lightbox */
-  .lightbox {
-    position: fixed;
-    inset: 0;
-    background: rgba(2, 6, 23, 0.92);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    gap: 12px;
-    z-index: 100;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity .2s ease;
-  }
-
-  .lightbox.open {
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  .lightbox-close {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    background: rgba(255, 255, 255, 0.1);
-    color: #fff;
-    cursor: pointer;
-    display: grid;
-    place-items: center;
-  }
-
-  .lightbox-close:hover { background: rgba(255, 255, 255, 0.22); }
+  .lightbox { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.92); backdrop-filter: blur(8px); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; gap: 12px; z-index: 100; opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+  .lightbox.open { opacity: 1; pointer-events: auto; }
+  .lightbox-close { position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.1); color: #fff; cursor: pointer; display: grid; place-items: center; }
   .lightbox-close svg { width: 20px; height: 20px; }
+  .lightbox img { max-width: min(94vw, 900px); max-height: 82vh; object-fit: contain; border-radius: 12px; }
+  .lightbox-caption { color: #e2e8f0; font-size: 13.5px; font-weight: 500; text-align: center; }
 
-  .lightbox img {
-    max-width: min(94vw, 900px);
-    max-height: 82vh;
-    object-fit: contain;
-    border-radius: 12px;
-  }
-
-  .lightbox-caption {
-    color: #e2e8f0;
-    font-size: 13.5px;
-    font-weight: 500;
-    text-align: center;
-  }
-
-  /* Toast */
-  .toast {
-    position: fixed;
-    bottom: 24px;
-    left: 50%;
-    transform: translateX(-50%) translateY(90px);
-    background: #0f172a;
-    color: #f8fafc;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    padding: 10px 16px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    opacity: 0;
-    pointer-events: none;
-    transition: transform .22s ease, opacity .22s ease;
-    z-index: 120;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
-    max-width: calc(100vw - 32px);
-    text-align: center;
-  }
-
-  .toast.show {
-    transform: translateX(-50%) translateY(0);
-    opacity: 1;
-  }
-
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(90px); background: #0f172a; color: #f8fafc; padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: transform .22s ease, opacity .22s ease; z-index: 120; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28); max-width: calc(100vw - 32px); text-align: center; }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
   .toast.error { background: var(--danger); }
   .toast.success { background: #15803d; }
 
-  footer {
-    text-align: center;
-    font-size: 12px;
-    color: var(--muted);
-    padding: 20px 16px 32px;
-    border-top: 1px solid var(--border);
-    background: var(--surface);
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
+  footer { text-align: center; font-size: 12px; color: var(--muted); padding: 20px 16px 32px; border-top: 1px solid var(--border); background: var(--surface); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   @media (max-width: 900px) {
     .layout { grid-template-columns: 1fr; }
     .form-card { position: static; }
   }
-
   @media (max-width: 640px) {
     .header-inner, main { padding-left: 16px; padding-right: 16px; }
     .brand-sub { display: none; }
     .page-title { font-size: 22px; }
     .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .step-item { flex-wrap: wrap; }
-    .step-actions {
-      width: 100%;
-      justify-content: flex-end;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-    }
-    .form-row { grid-template-columns: 72px minmax(0, 1fr); }
+    .step-actions { width: 100%; justify-content: flex-end; padding-top: 10px; border-top: 1px solid var(--border); }
+    .url-input-row { flex-direction: column; }
   }
-
   @media (max-width: 400px) {
     .form-row { grid-template-columns: 1fr; }
-    .card { padding: 18px; }
+    .card, .auth-card { padding: 18px; }
   }
 </style>
 </head>
@@ -1033,150 +451,167 @@
     </a>
     <nav class="header-links" aria-label="Navigasi admin">
       <a href="/" class="nav-pill nav-pill--quiet">Home</a>
-      <a href="/tutorial.html" class="nav-pill">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-        Lihat Tutorial
-      </a>
+      <a href="/tutorial.html" class="nav-pill">Lihat Tutorial</a>
+      <button type="button" class="nav-pill nav-pill--danger" id="logoutBtn" hidden>Keluar</button>
     </nav>
   </div>
 </header>
 
 <main>
-  <div class="page-head">
-    <div>
-      <span class="page-pill"><span class="page-pill-dot"></span>Panel Admin • Tutorial</span>
-      <h1 class="page-title">Kelola Tutorial</h1>
-      <p class="page-subtitle">Atur urutan, teks, dan screenshot panduan instalasi APK.</p>
+  <!-- Banner migrasi otomatis jika masih ada data lama di localStorage -->
+  <div class="migration-box" id="migrationBox" hidden>
+    <div class="migration-info" id="migrationInfo"></div>
+    <div class="migration-actions">
+      <button type="button" class="btn btn-primary btn-sm" id="migrateBtn" hidden>Pindahkan ke Publik</button>
+      <button type="button" class="btn btn-outline btn-sm" id="backupBtn" hidden>Backup JSON</button>
+      <button type="button" class="btn btn-outline btn-sm" id="importJsonBtn" hidden>Impor JSON</button>
+      <button type="button" class="btn btn-danger-outline btn-sm" id="clearLocalBtn" hidden>Hapus Salinan Lokal</button>
+      <input type="file" id="importJsonInput" accept="application/json,.json" hidden>
     </div>
   </div>
 
-  <!-- Quick stats -->
-  <section class="stats-grid" aria-label="Ringkasan tutorial">
-    <div class="stat-card">
-      <div class="stat-label">Total Langkah</div>
-      <div class="stat-value" id="statTotal">0</div>
-      <div class="stat-sub">Ditampilkan di tutorial</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">Sudah Berfoto</div>
-      <div class="stat-value" id="statWithImg">0</div>
-      <div class="stat-sub">Siap dilihat</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">Belum Berfoto</div>
-      <div class="stat-value" id="statNoImg">0</div>
-      <div class="stat-sub">Memakai placeholder</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">Memori Lokal</div>
-      <div class="stat-value stat-value--sm" id="statStorage">0 KB</div>
-      <div class="stat-sub" id="statStorageSub">dari ~5 MB kuota</div>
-      <div class="storage-bar">
-        <div class="storage-fill" id="storageFill"></div>
+  <!-- Login View -->
+  <section id="loginView" class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
       </div>
+      <h1>Login Admin</h1>
+      <p class="auth-sub">Masukkan <code>ADMIN_PASSWORD</code> yang diatur di Environment Variables Vercel.</p>
+
+      <div class="alert-box" id="loginError" hidden></div>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginPassword">Password Admin</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="loginSubmitBtn">Masuk ke Panel Admin</button>
+      </form>
     </div>
   </section>
 
-  <div class="layout">
-    <!-- Form Card -->
-    <section class="card form-card" aria-label="Form langkah tutorial">
-      <div class="card-head">
-        <h2 class="card-title"><span class="dot"></span><span id="formTitle">Tambah Langkah</span></h2>
-        <span class="edit-pill" id="editBadge" hidden>Mode Edit</span>
+  <!-- Dashboard View -->
+  <div id="dashboardView" hidden>
+    <div class="page-head">
+      <div>
+        <span class="page-pill"><span class="page-pill-dot"></span>Vercel Blob • Publik</span>
+        <h1 class="page-title">Kelola Tutorial</h1>
+        <p class="page-subtitle">Upload foto langsung berubah jadi link HTTPS dan otomatis tayang ke semua pengunjung.</p>
       </div>
+      <button type="button" class="btn btn-outline btn-sm" id="refreshBtn">Muat Ulang Data</button>
+    </div>
 
-      <form id="stepForm">
-        <input type="hidden" id="editId">
+    <section class="stats-grid" aria-label="Ringkasan tutorial">
+      <div class="stat-card">
+        <div class="stat-label">Total Langkah</div>
+        <div class="stat-value" id="statTotal">0</div>
+        <div class="stat-sub">Tayang di /tutorial.html</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Sudah Berfoto</div>
+        <div class="stat-value" id="statWithImg">0</div>
+        <div class="stat-sub">Tersimpan sebagai URL publik</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Belum Berfoto</div>
+        <div class="stat-value" id="statNoImg">0</div>
+        <div class="stat-sub">Memakai placeholder</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Update Terakhir</div>
+        <div class="stat-value stat-value--sm" id="statUpdated">—</div>
+        <div class="stat-sub">Vercel Blob JSON</div>
+      </div>
+    </section>
 
-        <div class="form-row">
-          <div class="field">
-            <label for="stepNum">No.</label>
-            <input type="number" id="stepNum" min="1" value="1" required>
-          </div>
-          <div class="field">
-            <label for="stepTitle">Judul</label>
-            <input type="text" id="stepTitle" placeholder="Download file APK" maxlength="80" required>
-          </div>
+    <div class="layout">
+      <section class="card form-card" aria-label="Form langkah tutorial">
+        <div class="card-head">
+          <h2 class="card-title"><span class="dot"></span><span id="formTitle">Tambah Langkah</span></h2>
+          <span class="edit-pill" id="editBadge" hidden>Mode Edit</span>
         </div>
 
-        <div class="field">
-          <div class="label-row">
-            <label for="stepDesc">Deskripsi</label>
-            <span class="char-count" id="descCount">0 / 260</span>
-          </div>
-          <textarea id="stepDesc" placeholder="Jelaskan langkah ini secara singkat dan jelas..." maxlength="260" required></textarea>
-        </div>
+        <form id="stepForm">
+          <input type="hidden" id="editId">
 
-        <div class="field">
-          <label>Foto Screenshot</label>
-
-          <div class="upload-box" id="uploadBox" role="button" tabindex="0" aria-label="Pilih atau seret foto">
-            <input type="file" id="fileInput" accept="image/*">
-            <div class="upload-icon-wrap" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                <polyline points="17 8 12 3 7 8"/>
-                <line x1="12" y1="3" x2="12" y2="15"/>
-              </svg>
+          <div class="form-row">
+            <div class="field">
+              <label for="stepNum">No.</label>
+              <input type="number" id="stepNum" min="1" value="1" required>
             </div>
-            <div class="upload-text">Klik untuk <strong>pilih foto</strong> atau drag &amp; drop</div>
-            <div class="upload-sub">Bisa juga tempel screenshot (Ctrl+V)</div>
-          </div>
-
-          <div class="img-preview" id="imgPreview" hidden>
-            <img id="previewImg" alt="Pratinjau foto langkah">
-            <span class="preview-meta" id="previewMeta">Foto siap</span>
-            <div class="preview-actions">
-              <button type="button" class="preview-btn" id="replaceImgBtn" title="Ganti foto">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                Ganti
-              </button>
-              <button type="button" class="preview-btn danger" id="removeImgBtn" title="Hapus foto" aria-label="Hapus foto">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-              </button>
+            <div class="field">
+              <label for="stepTitle">Judul</label>
+              <input type="text" id="stepTitle" placeholder="Download file APK" maxlength="100" required>
             </div>
           </div>
 
-          <div class="field-hint">Maks 5 MB. Foto besar (selain GIF) otomatis dikompres agar hemat kuota browser.</div>
+          <div class="field">
+            <div class="label-row">
+              <label for="stepDesc">Deskripsi</label>
+              <span class="char-count" id="descCount">0 / 400</span>
+            </div>
+            <textarea id="stepDesc" placeholder="Jelaskan langkah ini secara singkat dan jelas..." maxlength="400" required></textarea>
+          </div>
+
+          <div class="field">
+            <label>Upload Foto → Otomatis Jadi Link</label>
+            <div class="upload-box" id="uploadBox" role="button" tabindex="0">
+              <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp,image/gif">
+              <div class="upload-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </div>
+              <div class="upload-text" id="uploadBoxText">Klik untuk <strong>pilih foto</strong> atau drag &amp; drop</div>
+              <div class="upload-sub">Bisa tempel screenshot (Ctrl+V). Otomatis dikompres &amp; diunggah.</div>
+            </div>
+
+            <div class="img-preview" id="imgPreview" hidden>
+              <img id="previewImg" alt="Pratinjau foto langkah">
+              <span class="preview-meta" id="previewMeta">Link siap</span>
+              <div class="preview-actions">
+                <button type="button" class="preview-btn" id="replaceImgBtn">Ganti</button>
+                <button type="button" class="preview-btn danger" id="removeImgBtn" aria-label="Hapus foto">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="field-hint">Format PNG, JPG, WebP, atau GIF (maks 10 MB sebelum kompresi).</div>
+          </div>
+
+          <div class="field">
+            <label for="imageUrlInput">Link Foto (Otomatis Terisi / Bisa Tempel URL Sendiri)</label>
+            <div class="url-input-row">
+              <input type="text" id="imageUrlInput" placeholder="https://...">
+              <button type="button" class="btn btn-outline btn-sm" id="copyPreviewLinkBtn" hidden>Salin Link</button>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+              <span id="submitBtnText">Simpan &amp; Publikasikan</span>
+            </button>
+            <button type="button" class="btn btn-outline" id="cancelBtn" hidden>Batal</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card" aria-label="Daftar langkah tutorial">
+        <div class="card-head">
+          <h2 class="card-title"><span class="dot"></span>Daftar Langkah Publik</h2>
+          <div class="list-tools">
+            <span class="count-badge" id="countBadge">0 langkah</span>
+            <button type="button" class="btn btn-outline btn-sm" id="resetDefaultBtn">Reset Default</button>
+          </div>
         </div>
-
-        <div class="form-actions">
-          <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-            <span id="submitBtnText">Simpan Langkah</span>
-          </button>
-          <button type="button" class="btn btn-outline" id="cancelBtn" hidden>Batal</button>
-        </div>
-      </form>
-    </section>
-
-    <!-- List Card -->
-    <section class="card" aria-label="Daftar langkah tutorial">
-      <div class="card-head">
-        <h2 class="card-title"><span class="dot"></span>Daftar Langkah</h2>
-        <div class="list-tools">
-          <span class="count-badge" id="countBadge">0 langkah</span>
-          <button type="button" class="btn btn-outline btn-sm" id="resetDefaultBtn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
-            Reset Default
-          </button>
-        </div>
-      </div>
-
-      <div class="step-list" id="stepList"></div>
-
-      <div class="local-note">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-        <div>Perubahan disimpan di <strong>localStorage</strong> browser ini dan langsung terbaca oleh halaman <strong>Tutorial</strong> di browser/perangkat yang sama.</div>
-      </div>
-    </section>
+        <div class="step-list" id="stepList"></div>
+      </section>
+    </div>
   </div>
 </main>
 
 <footer>© 2026 Jester Project</footer>
 
-<!-- Confirm Modal -->
-<div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true">
   <div class="modal">
     <h3 id="modalTitle">Konfirmasi</h3>
     <p id="modalDesc"></p>
@@ -1187,9 +622,8 @@
   </div>
 </div>
 
-<!-- Lightbox -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau gambar">
-  <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Tutup pratinjau">
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+  <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Tutup">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
   </button>
   <img id="lightboxImg" src="" alt="">
@@ -1199,21 +633,42 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-  const STORAGE_KEY = 'jester_tutorial_steps';
-  const ESTIMATED_QUOTA_BYTES = 5 * 1024 * 1024;
-  const MAX_RAW_FILE_BYTES = 5 * 1024 * 1024;
-  const COMPRESS_THRESHOLD_BYTES = 350 * 1024;
+  const PW_SESSION_KEY = 'jester_admin_pw';
+  const LEGACY_KEY = 'jester_tutorial_steps';
+  const MAX_RAW_BYTES = 10 * 1024 * 1024;
+  const COMPRESS_THRESHOLD = 300 * 1024;
 
   const DEFAULT_STEPS = [
-    { id: 1, num: 1, title: "Download file APK", desc: "Tekan tombol Download APK di halaman utama, lalu tunggu hingga file selesai diunduh.", image: "" },
-    { id: 2, num: 2, title: "Buka file yang diunduh", desc: "Buka notifikasi atau aplikasi File Manager, lalu ketuk file Jester-Project-v42.0.5.apk.", image: "" },
-    { id: 3, num: 3, title: "Izinkan instalasi", desc: "Jika muncul peringatan, aktifkan \"Install from unknown sources\" / \"Izinkan dari sumber ini\".", image: "" },
-    { id: 4, num: 4, title: "Instal dan buka", desc: "Tekan Install, tunggu proses selesai, lalu buka aplikasi Jester Project dari layar utama.", image: "" }
+    { id: '1', num: 1, title: 'Download file APK', desc: 'Tekan tombol Download APK di halaman utama, lalu tunggu hingga file selesai diunduh.', image: '' },
+    { id: '2', num: 2, title: 'Buka file yang diunduh', desc: 'Buka notifikasi atau aplikasi File Manager, lalu ketuk file Jester-Project-v42.0.5.apk.', image: '' },
+    { id: '3', num: 3, title: 'Izinkan instalasi', desc: 'Jika muncul peringatan, aktifkan "Install from unknown sources" / "Izinkan dari sumber ini".', image: '' },
+    { id: '4', num: 4, title: 'Instal dan buka', desc: 'Tekan Install, tunggu proses selesai, lalu buka aplikasi Jester Project dari layar utama.', image: '' }
   ];
 
-  // DOM references
-  const form = document.getElementById('stepForm');
-  const formCard = form.closest('.form-card');
+  // DOM
+  const loginView = document.getElementById('loginView');
+  const dashboardView = document.getElementById('dashboardView');
+  const logoutBtn = document.getElementById('logoutBtn');
+  const loginForm = document.getElementById('loginForm');
+  const loginPassword = document.getElementById('loginPassword');
+  const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+  const loginError = document.getElementById('loginError');
+  const refreshBtn = document.getElementById('refreshBtn');
+
+  const migrationBox = document.getElementById('migrationBox');
+  const migrationInfo = document.getElementById('migrationInfo');
+  const migrateBtn = document.getElementById('migrateBtn');
+  const backupBtn = document.getElementById('backupBtn');
+  const importJsonBtn = document.getElementById('importJsonBtn');
+  const importJsonInput = document.getElementById('importJsonInput');
+  const clearLocalBtn = document.getElementById('clearLocalBtn');
+
+  const statTotal = document.getElementById('statTotal');
+  const statWithImg = document.getElementById('statWithImg');
+  const statNoImg = document.getElementById('statNoImg');
+  const statUpdated = document.getElementById('statUpdated');
+
+  const stepForm = document.getElementById('stepForm');
   const editIdInput = document.getElementById('editId');
   const stepNum = document.getElementById('stepNum');
   const stepTitle = document.getElementById('stepTitle');
@@ -1221,71 +676,43 @@
   const descCount = document.getElementById('descCount');
   const formTitle = document.getElementById('formTitle');
   const editBadge = document.getElementById('editBadge');
+  const submitBtn = document.getElementById('submitBtn');
   const submitBtnText = document.getElementById('submitBtnText');
   const cancelBtn = document.getElementById('cancelBtn');
   const stepList = document.getElementById('stepList');
   const countBadge = document.getElementById('countBadge');
   const resetDefaultBtn = document.getElementById('resetDefaultBtn');
 
-  const statTotal = document.getElementById('statTotal');
-  const statWithImg = document.getElementById('statWithImg');
-  const statNoImg = document.getElementById('statNoImg');
-  const statStorage = document.getElementById('statStorage');
-  const statStorageSub = document.getElementById('statStorageSub');
-  const storageFill = document.getElementById('storageFill');
-
   const uploadBox = document.getElementById('uploadBox');
+  const uploadBoxText = document.getElementById('uploadBoxText');
   const fileInput = document.getElementById('fileInput');
   const imgPreview = document.getElementById('imgPreview');
   const previewImg = document.getElementById('previewImg');
   const previewMeta = document.getElementById('previewMeta');
   const replaceImgBtn = document.getElementById('replaceImgBtn');
   const removeImgBtn = document.getElementById('removeImgBtn');
+  const imageUrlInput = document.getElementById('imageUrlInput');
+  const copyPreviewLinkBtn = document.getElementById('copyPreviewLinkBtn');
 
   const confirmModal = document.getElementById('confirmModal');
   const modalTitle = document.getElementById('modalTitle');
   const modalDesc = document.getElementById('modalDesc');
   const modalCancel = document.getElementById('modalCancel');
   const modalConfirm = document.getElementById('modalConfirm');
-
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightboxImg');
   const lightboxCaption = document.getElementById('lightboxCaption');
   const lightboxClose = document.getElementById('lightboxClose');
-
   const toast = document.getElementById('toast');
 
-  let steps = loadSteps();
-  let currentImage = '';
-  let toastTimer = null;
+  let adminPassword = '';
+  let steps = [];
+  let lastUpdatedAt = null;
+  let isUploadingImage = false;
+  let isSaving = false;
+  let migratedOk = false;
   let confirmAction = null;
-
-  function loadSteps() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw === null) return JSON.parse(JSON.stringify(DEFAULT_STEPS));
-      const data = JSON.parse(raw);
-      if (Array.isArray(data)) return data;
-    } catch (e) {}
-    return JSON.parse(JSON.stringify(DEFAULT_STEPS));
-  }
-
-  function saveSteps(nextSteps) {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(nextSteps));
-      return true;
-    } catch (e) {
-      showToast('Penyimpanan penuh. Kompres atau hapus beberapa foto.', 'error');
-      return false;
-    }
-  }
-
-  function sortSteps(arr) {
-    return [...arr].sort((a, b) => {
-      const diff = (Number(a.num) || 0) - (Number(b.num) || 0);
-      return diff !== 0 ? diff : (Number(a.id) || 0) - (Number(b.id) || 0);
-    });
-  }
+  let toastTimer = null;
 
   function escapeHtml(str) {
     return String(str ?? '')
@@ -1298,12 +725,11 @@
 
   function isSafeImageSrc(src) {
     if (typeof src !== 'string') return false;
-    const trimmed = src.trim();
-    if (!trimmed) return false;
-    if (/^data:image\/(png|jpe?g|webp|gif|avif|bmp);/i.test(trimmed)) return true;
-    if (/^https?:\/\//i.test(trimmed)) return true;
-    if (/^(\/|\.\/|\.\.\/)/.test(trimmed)) return true;
-    return !trimmed.includes(':') && !trimmed.startsWith('//');
+    const t = src.trim();
+    if (!t || /^data:/i.test(t) || t.startsWith('//')) return false;
+    if (/^https?:\/\//i.test(t)) return true;
+    if (/^(\/|\.\/|\.\.\/)/.test(t)) return true;
+    return !t.includes(':');
   }
 
   function formatBytes(bytes) {
@@ -1312,48 +738,75 @@
     return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
   }
 
-  function estimateDataUrlBytes(dataUrl) {
-    if (!dataUrl || !dataUrl.startsWith('data:')) return 0;
-    const base64 = dataUrl.split(',')[1] || '';
-    const padding = base64.endsWith('==') ? 2 : base64.endsWith('=') ? 1 : 0;
-    return Math.max(0, Math.floor((base64.length * 3) / 4) - padding);
+  function formatTime(iso) {
+    if (!iso) return 'Default';
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return '—';
+    return d.toLocaleString('id-ID', {
+      day: '2-digit',
+      month: 'short',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
   }
 
   function showToast(msg, type = 'default') {
     clearTimeout(toastTimer);
     toast.textContent = msg;
     toast.className = 'toast show' + (type === 'error' ? ' error' : type === 'success' ? ' success' : '');
-    toastTimer = setTimeout(() => {
-      toast.classList.remove('show');
-    }, 2600);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
   }
 
-  // Modal helper
+  async function copyText(text, btn, defaultLabel) {
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { ok = document.execCommand('copy'); } catch {}
+      document.body.removeChild(ta);
+    }
+    if (!ok) {
+      showToast('Gagal menyalin link', 'error');
+      return;
+    }
+    showToast('Link foto disalin', 'success');
+    if (btn && defaultLabel) {
+      btn.textContent = 'Tersalin!';
+      btn.classList.add('btn-ok');
+      setTimeout(() => {
+        btn.textContent = defaultLabel;
+        btn.classList.remove('btn-ok');
+      }, 1400);
+    }
+  }
+
+  // Modal & Lightbox
   function openConfirm({ title, desc, confirmText = 'Hapus', onConfirm }) {
     modalTitle.textContent = title;
     modalDesc.textContent = desc;
     modalConfirm.textContent = confirmText;
     confirmAction = onConfirm;
     confirmModal.classList.add('open');
-    modalCancel.focus();
   }
-
   function closeConfirm() {
     confirmModal.classList.remove('open');
     confirmAction = null;
   }
-
   modalCancel.addEventListener('click', closeConfirm);
-  confirmModal.addEventListener('click', (e) => {
-    if (e.target === confirmModal) closeConfirm();
-  });
+  confirmModal.addEventListener('click', (e) => { if (e.target === confirmModal) closeConfirm(); });
   modalConfirm.addEventListener('click', () => {
     const fn = confirmAction;
     closeConfirm();
     if (typeof fn === 'function') fn();
   });
 
-  // Lightbox helper
   function openLightbox(src, caption) {
     if (!isSafeImageSrc(src)) return;
     lightboxImg.src = src;
@@ -1362,17 +815,12 @@
     lightbox.classList.add('open');
     document.body.style.overflow = 'hidden';
   }
-
   function closeLightbox() {
     lightbox.classList.remove('open');
     document.body.style.overflow = '';
   }
-
   lightboxClose.addEventListener('click', closeLightbox);
-  lightbox.addEventListener('click', (e) => {
-    if (e.target === lightbox) closeLightbox();
-  });
-
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       if (lightbox.classList.contains('open')) closeLightbox();
@@ -1380,99 +828,201 @@
     }
   });
 
-  // Image preview UI
-  function setPreviewImage(src, metaLabel = '') {
-    if (isSafeImageSrc(src)) {
-      currentImage = src.trim();
-      previewImg.src = currentImage;
-      if (metaLabel) {
-        previewMeta.textContent = metaLabel;
-      } else if (currentImage.startsWith('data:')) {
-        previewMeta.textContent = formatBytes(estimateDataUrlBytes(currentImage));
-      } else {
-        previewMeta.textContent = 'Gambar eksternal';
-      }
+  // Auth helpers
+  function setLoginError(msg) {
+    if (!msg) {
+      loginError.hidden = true;
+      return;
+    }
+    loginError.textContent = msg;
+    loginError.hidden = false;
+  }
+
+  function handleUnauthorized(msg = 'Password salah atau sesi berakhir.') {
+    adminPassword = '';
+    sessionStorage.removeItem(PW_SESSION_KEY);
+    loginView.hidden = false;
+    dashboardView.hidden = true;
+    logoutBtn.hidden = true;
+    setLoginError(msg);
+    renderMigrationBox();
+  }
+
+  async function verifyAndEnter(pw) {
+    const resp = await fetch('/api/tutorial', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-admin-password': pw
+      },
+      body: JSON.stringify({ action: 'verify' })
+    });
+    const json = await resp.json().catch(() => ({}));
+    if (!resp.ok) {
+      throw new Error(json.error || 'Password admin salah.');
+    }
+    adminPassword = pw;
+    sessionStorage.setItem(PW_SESSION_KEY, pw);
+    setLoginError('');
+    loginView.hidden = true;
+    dashboardView.hidden = false;
+    logoutBtn.hidden = false;
+    await fetchPublicSteps();
+    resetForm();
+    renderMigrationBox();
+  }
+
+  loginForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const pw = loginPassword.value;
+    if (!pw) return;
+    setLoginError('');
+    loginSubmitBtn.disabled = true;
+    loginSubmitBtn.textContent = 'Memeriksa...';
+    try {
+      await verifyAndEnter(pw);
+      loginPassword.value = '';
+    } catch (err) {
+      setLoginError(err.message || 'Gagal masuk.');
+    } finally {
+      loginSubmitBtn.disabled = false;
+      loginSubmitBtn.textContent = 'Masuk ke Panel Admin';
+    }
+  });
+
+  logoutBtn.addEventListener('click', () => {
+    adminPassword = '';
+    sessionStorage.removeItem(PW_SESSION_KEY);
+    loginView.hidden = false;
+    dashboardView.hidden = true;
+    logoutBtn.hidden = true;
+    renderMigrationBox();
+    showToast('Berhasil keluar');
+  });
+
+  // Image compression & upload -> automatic public URL
+  function blobToDataUrl(blob) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(new Error('Gagal membaca file.'));
+      reader.readAsDataURL(blob);
+    });
+  }
+
+  async function prepareImageDataUrl(fileOrBlob) {
+    if (fileOrBlob.type === 'image/gif' || fileOrBlob.size <= COMPRESS_THRESHOLD) {
+      return blobToDataUrl(fileOrBlob);
+    }
+    return new Promise((resolve, reject) => {
+      const objUrl = URL.createObjectURL(fileOrBlob);
+      const img = new Image();
+      img.onload = () => {
+        URL.revokeObjectURL(objUrl);
+        const maxW = 1080;
+        const maxH = 1920;
+        const scale = Math.min(1, maxW / img.width, maxH / img.height);
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          blobToDataUrl(fileOrBlob).then(resolve, reject);
+          return;
+        }
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        canvas.toBlob((blob) => {
+          if (blob && blob.size < fileOrBlob.size && /^image\/(png|jpeg|webp)$/i.test(blob.type)) {
+            blobToDataUrl(blob).then(resolve, reject);
+          } else {
+            canvas.toBlob((jpgBlob) => {
+              if (jpgBlob && jpgBlob.size < fileOrBlob.size) {
+                blobToDataUrl(jpgBlob).then(resolve, reject);
+              } else {
+                blobToDataUrl(fileOrBlob).then(resolve, reject);
+              }
+            }, 'image/jpeg', 0.82);
+          }
+        }, 'image/webp', 0.82);
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(objUrl);
+        blobToDataUrl(fileOrBlob).then(resolve, reject);
+      };
+      img.src = objUrl;
+    });
+  }
+
+  async function uploadImageDataUrl(dataUrl) {
+    const resp = await fetch('/api/upload', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-admin-password': adminPassword
+      },
+      body: JSON.stringify({ dataUrl })
+    });
+    const json = await resp.json().catch(() => ({}));
+    if (resp.status === 401) {
+      handleUnauthorized('Password tidak valid. Silakan login ulang.');
+      throw new Error('Unauthorized');
+    }
+    if (!resp.ok || !json.url) {
+      throw new Error(json.error || `Gagal upload (${resp.status}).`);
+    }
+    return json;
+  }
+
+  function setPreview(url, metaLabel = 'Link publik siap') {
+    if (isSafeImageSrc(url)) {
+      previewImg.src = url.trim();
+      previewMeta.textContent = metaLabel;
       uploadBox.hidden = true;
       imgPreview.hidden = false;
+      copyPreviewLinkBtn.hidden = false;
     } else {
-      currentImage = '';
       previewImg.removeAttribute('src');
-      previewMeta.textContent = '';
       uploadBox.hidden = false;
       imgPreview.hidden = true;
+      copyPreviewLinkBtn.hidden = true;
       fileInput.value = '';
     }
   }
 
-  function readFileAsDataUrl(file) {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result);
-      reader.onerror = () => reject(new Error('Gagal membaca file'));
-      reader.readAsDataURL(file);
-    });
-  }
-
-  async function compressImageIfNeeded(file) {
-    const originalUrl = await readFileAsDataUrl(file);
-    if (file.type === 'image/gif' || file.size <= COMPRESS_THRESHOLD_BYTES) {
-      return { dataUrl: originalUrl, meta: formatBytes(file.size) };
-    }
-
-    return new Promise((resolve) => {
-      const img = new Image();
-      img.onload = () => {
-        const maxW = 1080;
-        const maxH = 1920;
-        let { width, height } = img;
-        const scale = Math.min(1, maxW / width, maxH / height);
-        width = Math.round(width * scale);
-        height = Math.round(height * scale);
-
-        const canvas = document.createElement('canvas');
-        canvas.width = width;
-        canvas.height = height;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) {
-          resolve({ dataUrl: originalUrl, meta: formatBytes(file.size) });
-          return;
-        }
-
-        ctx.drawImage(img, 0, 0, width, height);
-        let compressed = canvas.toDataURL('image/webp', 0.82);
-        if (!compressed.startsWith('data:image/webp')) {
-          compressed = canvas.toDataURL('image/jpeg', 0.82);
-        }
-
-        const newBytes = estimateDataUrlBytes(compressed);
-        if (newBytes > 0 && newBytes < file.size) {
-          resolve({
-            dataUrl: compressed,
-            meta: `${formatBytes(newBytes)} (dikompres dari ${formatBytes(file.size)})`
-          });
-        } else {
-          resolve({ dataUrl: originalUrl, meta: formatBytes(file.size) });
-        }
-      };
-      img.onerror = () => resolve({ dataUrl: originalUrl, meta: formatBytes(file.size) });
-      img.src = originalUrl;
-    });
-  }
-
-  async function handleFile(file) {
+  async function handleFileUpload(file) {
     if (!file || !file.type.startsWith('image/')) {
-      showToast('File harus berupa gambar', 'error');
+      showToast('File harus berupa gambar PNG/JPG/WebP/GIF', 'error');
       return;
     }
-    if (file.size > MAX_RAW_FILE_BYTES) {
-      showToast('Ukuran foto maksimal 5 MB', 'error');
+    if (file.size > MAX_RAW_BYTES) {
+      showToast('Ukuran foto maksimal 10 MB', 'error');
       return;
     }
+    if (isUploadingImage) return;
+    isUploadingImage = true;
+    submitBtn.disabled = true;
+    uploadBox.hidden = false;
+    imgPreview.hidden = true;
+    uploadBox.classList.add('uploading');
+    uploadBoxText.innerHTML = 'Mengompres &amp; mengubah jadi link...';
+
     try {
-      const result = await compressImageIfNeeded(file);
-      setPreviewImage(result.dataUrl, result.meta);
-    } catch (e) {
-      showToast('Gagal memproses gambar', 'error');
+      const dataUrl = await prepareImageDataUrl(file);
+      const uploaded = await uploadImageDataUrl(dataUrl);
+      imageUrlInput.value = uploaded.url;
+      setPreview(uploaded.url, `${formatBytes(uploaded.size)} • Cloud`);
+      showToast('Foto terunggah & link siap dipakai', 'success');
+    } catch (err) {
+      if (err.message !== 'Unauthorized') {
+        showToast(err.message || 'Gagal upload foto', 'error');
+      }
+      setPreview(imageUrlInput.value.trim(), 'Link siap');
+    } finally {
+      isUploadingImage = false;
+      submitBtn.disabled = false;
+      uploadBox.classList.remove('uploading');
+      uploadBoxText.innerHTML = 'Klik untuk <strong>pilih foto</strong> atau drag &amp; drop';
+      fileInput.value = '';
     }
   }
 
@@ -1484,42 +1034,46 @@
     }
   });
   replaceImgBtn.addEventListener('click', () => fileInput.click());
-  removeImgBtn.addEventListener('click', () => setPreviewImage(''));
-  previewImg.addEventListener('click', () => {
-    if (currentImage) openLightbox(currentImage, stepTitle.value.trim() || 'Pratinjau Foto');
+  removeImgBtn.addEventListener('click', () => {
+    imageUrlInput.value = '';
+    setPreview('');
   });
+  copyPreviewLinkBtn.addEventListener('click', () => {
+    const val = imageUrlInput.value.trim();
+    if (val) copyText(val, copyPreviewLinkBtn, 'Salin Link');
+  });
+  previewImg.addEventListener('click', () => openLightbox(previewImg.src, stepTitle.value.trim() || 'Pratinjau'));
 
-  ['dragenter', 'dragover'].forEach((evt) => {
-    uploadBox.addEventListener(evt, (e) => {
-      e.preventDefault();
-      uploadBox.classList.add('dragover');
-    });
+  ['dragenter', 'dragover'].forEach((ev) => {
+    uploadBox.addEventListener(ev, (e) => { e.preventDefault(); uploadBox.classList.add('dragover'); });
   });
-  ['dragleave', 'drop'].forEach((evt) => {
-    uploadBox.addEventListener(evt, (e) => {
-      e.preventDefault();
-      uploadBox.classList.remove('dragover');
-    });
+  ['dragleave', 'drop'].forEach((ev) => {
+    uploadBox.addEventListener(ev, (e) => { e.preventDefault(); uploadBox.classList.remove('dragover'); });
   });
   uploadBox.addEventListener('drop', (e) => {
     const file = e.dataTransfer?.files?.[0];
-    if (file) handleFile(file);
+    if (file) handleFileUpload(file);
   });
   fileInput.addEventListener('change', (e) => {
     const file = e.target.files?.[0];
-    if (file) handleFile(file);
+    if (file) handleFileUpload(file);
   });
 
-  // Paste screenshot directly via Ctrl+V
+  imageUrlInput.addEventListener('input', () => {
+    const val = imageUrlInput.value.trim();
+    if (isSafeImageSrc(val)) setPreview(val, val.includes('blob.vercel-storage.com') ? 'Cloud' : 'URL eksternal');
+    else setPreview('');
+  });
+
   document.addEventListener('paste', (e) => {
+    if (dashboardView.hidden) return;
     const items = e.clipboardData?.items;
     if (!items) return;
-    for (const item of items) {
-      if (item.type.startsWith('image/')) {
-        const file = item.getAsFile();
-        if (file) {
-          handleFile(file);
-          showToast('Screenshot ditempel ke form', 'success');
+    for (const pi of items) {
+      if (pi.type.startsWith('image/')) {
+        const f = pi.getAsFile();
+        if (f) {
+          handleFileUpload(f);
           break;
         }
       }
@@ -1527,32 +1081,68 @@
   });
 
   function updateDescCount() {
-    descCount.textContent = `${stepDesc.value.length} / 260`;
+    descCount.textContent = `${stepDesc.value.length} / 400`;
   }
   stepDesc.addEventListener('input', updateDescCount);
 
-  // Stats & list rendering
-  function updateStats() {
-    const withImg = steps.filter((s) => isSafeImageSrc(s.image)).length;
-    const withoutImg = steps.length - withImg;
+  // API read & write
+  async function fetchPublicSteps() {
+    const resp = await fetch(`/api/tutorial?t=${Date.now()}`, { cache: 'no-store' });
+    const data = await resp.json().catch(() => ({}));
+    if (!resp.ok || !Array.isArray(data.steps)) {
+      showToast(data.error || 'Gagal memuat langkah', 'error');
+      return;
+    }
+    steps = data.steps;
+    lastUpdatedAt = data.updatedAt || null;
+    renderList();
+  }
 
+  async function saveStepsToCloud(nextSteps, successMsg) {
+    if (isSaving) return false;
+    isSaving = true;
+    submitBtn.disabled = true;
+    try {
+      const resp = await fetch('/api/tutorial', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-password': adminPassword
+        },
+        body: JSON.stringify({ steps: nextSteps })
+      });
+      const json = await resp.json().catch(() => ({}));
+      if (resp.status === 401) {
+        handleUnauthorized('Password tidak valid. Silakan login ulang.');
+        return false;
+      }
+      if (!resp.ok) {
+        throw new Error(json.error || `Gagal menyimpan (${resp.status}).`);
+      }
+      steps = json.steps || nextSteps;
+      lastUpdatedAt = json.updatedAt || new Date().toISOString();
+      if (successMsg) showToast(successMsg, 'success');
+      return true;
+    } catch (err) {
+      showToast(err.message || 'Gagal menyimpan ke Vercel Blob', 'error');
+      return false;
+    } finally {
+      isSaving = false;
+      submitBtn.disabled = false;
+    }
+  }
+
+  function sortSteps(arr) {
+    return [...arr].sort((a, b) => (Number(a.num) || 0) - (Number(b.num) || 0));
+  }
+
+  function updateStats() {
+    const withImg = steps.filter((s) => isSafeImageSrc(s.image || s.image_url)).length;
     statTotal.textContent = String(steps.length);
     statWithImg.textContent = String(withImg);
-    statNoImg.textContent = String(withoutImg);
+    statNoImg.textContent = String(steps.length - withImg);
+    statUpdated.textContent = formatTime(lastUpdatedAt);
     countBadge.textContent = `${steps.length} langkah`;
-
-    let usedBytes = 0;
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY) || '';
-      usedBytes = new Blob([raw]).size;
-    } catch (e) {}
-
-    const pct = Math.min(100, (usedBytes / ESTIMATED_QUOTA_BYTES) * 100);
-    statStorage.textContent = formatBytes(usedBytes);
-    statStorageSub.textContent = `~${Math.round(pct)}% dari ~5 MB`;
-    storageFill.style.width = `${pct}%`;
-    storageFill.classList.toggle('warn', pct >= 70 && pct < 90);
-    storageFill.classList.toggle('danger', pct >= 90);
   }
 
   function renderList() {
@@ -1560,23 +1150,7 @@
     stepList.innerHTML = '';
 
     if (!steps.length) {
-      const empty = document.createElement('div');
-      empty.className = 'empty';
-      empty.innerHTML = `
-        <div class="empty-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="18" height="18" rx="2"/>
-            <line x1="9" y1="9" x2="15" y2="9"/>
-            <line x1="9" y1="13" x2="15" y2="13"/>
-            <line x1="9" y1="17" x2="12" y2="17"/>
-          </svg>
-        </div>
-        <div>Belum ada langkah tutorial. Tambahkan melalui form di samping atau muat ulang panduan default.</div>
-        <button type="button" class="btn btn-outline btn-sm" id="emptyResetBtn">Muat Langkah Default</button>
-      `;
-      stepList.appendChild(empty);
-      const emptyBtn = empty.querySelector('#emptyResetBtn');
-      emptyBtn.addEventListener('click', confirmResetDefault);
+      stepList.innerHTML = '<div class="empty">Belum ada langkah tutorial di server. Tambahkan lewat form di samping.</div>';
       return;
     }
 
@@ -1584,7 +1158,9 @@
     const editingId = editIdInput.value;
 
     sorted.forEach((step, idx) => {
-      const hasImg = isSafeImageSrc(step.image);
+      const imgUrl = String(step.image || step.image_url || '').trim();
+      const hasImg = isSafeImageSrc(imgUrl);
+
       const item = document.createElement('div');
       item.className = 'step-item' + (String(step.id) === String(editingId) ? ' is-editing' : '');
 
@@ -1592,21 +1168,21 @@
       thumb.className = 'step-thumb' + (hasImg ? ' has-img' : '');
       if (hasImg) {
         const img = document.createElement('img');
-        img.src = step.image.trim();
+        img.src = imgUrl;
         img.alt = `Langkah ${step.num}`;
         img.loading = 'lazy';
         img.addEventListener('error', () => {
           thumb.classList.remove('has-img');
-          thumb.innerHTML = `<div class="thumb-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>Gagal</span></div>`;
+          thumb.innerHTML = '<div class="thumb-empty"><span>Gagal</span></div>';
         });
         thumb.addEventListener('click', () => {
           if (thumb.classList.contains('has-img')) {
-            openLightbox(step.image.trim(), `Langkah ${step.num} — ${step.title}`);
+            openLightbox(imgUrl, `Langkah ${step.num} — ${step.title}`);
           }
         });
         thumb.appendChild(img);
       } else {
-        thumb.innerHTML = `<div class="thumb-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>No img</span></div>`;
+        thumb.innerHTML = '<div class="thumb-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>No img</span></div>';
       }
 
       const body = document.createElement('div');
@@ -1617,22 +1193,25 @@
           <span class="photo-badge ${hasImg ? 'ok' : 'missing'}">${hasImg ? 'Ada foto' : 'Tanpa foto'}</span>
         </div>
         <h3>${escapeHtml(step.title)}</h3>
-        <p>${escapeHtml(step.desc)}</p>
+        <p>${escapeHtml(step.desc ?? step.description ?? '')}</p>
       `;
 
       const actions = document.createElement('div');
       actions.className = 'step-actions';
       actions.innerHTML = `
-        <button type="button" class="icon-btn" data-action="up" data-id="${escapeHtml(step.id)}" title="Naikkan urutan" aria-label="Naikkan urutan langkah ${escapeHtml(step.num)}" ${idx === 0 ? 'disabled' : ''}>
+        ${hasImg ? `<button type="button" class="icon-btn" data-action="copy" data-id="${escapeHtml(step.id)}" title="Salin link foto">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        </button>` : ''}
+        <button type="button" class="icon-btn" data-action="up" data-id="${escapeHtml(step.id)}" title="Naikkan" ${idx === 0 ? 'disabled' : ''}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
         </button>
-        <button type="button" class="icon-btn" data-action="down" data-id="${escapeHtml(step.id)}" title="Turunkan urutan" aria-label="Turunkan urutan langkah ${escapeHtml(step.num)}" ${idx === sorted.length - 1 ? 'disabled' : ''}>
+        <button type="button" class="icon-btn" data-action="down" data-id="${escapeHtml(step.id)}" title="Turunkan" ${idx === sorted.length - 1 ? 'disabled' : ''}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
-        <button type="button" class="icon-btn edit" data-action="edit" data-id="${escapeHtml(step.id)}" title="Edit" aria-label="Edit langkah ${escapeHtml(step.num)}">
+        <button type="button" class="icon-btn edit" data-action="edit" data-id="${escapeHtml(step.id)}" title="Edit">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
         </button>
-        <button type="button" class="icon-btn danger" data-action="delete" data-id="${escapeHtml(step.id)}" title="Hapus" aria-label="Hapus langkah ${escapeHtml(step.num)}">
+        <button type="button" class="icon-btn danger" data-action="delete" data-id="${escapeHtml(step.id)}" title="Hapus">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
         </button>
       `;
@@ -1644,15 +1223,23 @@
     });
   }
 
-  // Event delegation for step actions
   stepList.addEventListener('click', (e) => {
     const btn = e.target.closest('button[data-action]');
     if (!btn || btn.disabled) return;
     const { action, id } = btn.dataset;
-    if (action === 'edit') editStep(id);
-    else if (action === 'delete') confirmDeleteStep(id);
-    else if (action === 'up') moveStep(id, -1);
-    else if (action === 'down') moveStep(id, 1);
+    if (action === 'copy') {
+      const s = steps.find((x) => String(x.id) === String(id));
+      const url = s ? String(s.image || s.image_url || '').trim() : '';
+      if (url) copyText(url);
+    } else if (action === 'edit') {
+      editStep(id);
+    } else if (action === 'delete') {
+      confirmDeleteStep(id);
+    } else if (action === 'up') {
+      moveStep(id, -1);
+    } else if (action === 'down') {
+      moveStep(id, 1);
+    }
   });
 
   function resetForm() {
@@ -1660,11 +1247,12 @@
     stepNum.value = steps.length ? Math.max(...steps.map((s) => Number(s.num) || 0)) + 1 : 1;
     stepTitle.value = '';
     stepDesc.value = '';
+    imageUrlInput.value = '';
     updateDescCount();
-    setPreviewImage('');
+    setPreview('');
     formTitle.textContent = 'Tambah Langkah';
     editBadge.hidden = true;
-    submitBtnText.textContent = 'Simpan Langkah';
+    submitBtnText.textContent = 'Simpan & Publikasikan';
     cancelBtn.hidden = true;
     renderList();
   }
@@ -1674,42 +1262,74 @@
     if (!step) return;
     editIdInput.value = step.id;
     stepNum.value = step.num;
-    stepTitle.value = step.title;
-    stepDesc.value = step.desc;
+    stepTitle.value = step.title ?? '';
+    stepDesc.value = step.desc ?? step.description ?? '';
+    const imgUrl = String(step.image || step.image_url || '').trim();
+    imageUrlInput.value = imgUrl;
     updateDescCount();
-    setPreviewImage(step.image || '');
+    if (isSafeImageSrc(imgUrl)) {
+      setPreview(imgUrl, imgUrl.includes('blob.vercel-storage.com') ? 'Cloud' : 'URL eksternal');
+    } else {
+      setPreview('');
+    }
     formTitle.textContent = `Edit Langkah #${step.num}`;
     editBadge.hidden = false;
     submitBtnText.textContent = 'Simpan Perubahan';
     cancelBtn.hidden = false;
     renderList();
-
-    if (window.innerWidth <= 900) {
-      formCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-    stepTitle.focus({ preventScroll: true });
+    if (window.innerWidth <= 900) stepForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  function moveStep(id, dir) {
+  stepForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (isUploadingImage) {
+      showToast('Tunggu foto selesai diunggah dulu', 'error');
+      return;
+    }
+
+    const num = Math.max(1, parseInt(stepNum.value, 10) || 1);
+    const title = stepTitle.value.trim();
+    const desc = stepDesc.value.trim();
+    const image = imageUrlInput.value.trim();
+
+    if (!title || !desc) {
+      showToast('Judul dan deskripsi wajib diisi', 'error');
+      return;
+    }
+    if (image && !isSafeImageSrc(image)) {
+      showToast('URL gambar tidak valid', 'error');
+      return;
+    }
+
+    const editId = editIdInput.value;
+    let nextSteps;
+    if (editId) {
+      nextSteps = steps.map((s) => (String(s.id) === String(editId) ? { ...s, num, title, desc, image } : s));
+    } else {
+      nextSteps = [...steps, { id: String(Date.now()), num, title, desc, image }];
+    }
+
+    submitBtnText.textContent = 'Menyimpan...';
+    const ok = await saveStepsToCloud(nextSteps, editId ? 'Perubahan dipublikasikan' : 'Langkah dipublikasikan');
+    if (ok) resetForm();
+    else submitBtnText.textContent = editId ? 'Simpan Perubahan' : 'Simpan & Publikasikan';
+  });
+
+  cancelBtn.addEventListener('click', resetForm);
+  refreshBtn.addEventListener('click', async () => {
+    await fetchPublicSteps();
+    showToast('Data diperbarui dari server');
+  });
+
+  async function moveStep(id, dir) {
     const sorted = sortSteps(steps);
     const idx = sorted.findIndex((s) => String(s.id) === String(id));
     const target = idx + dir;
     if (idx === -1 || target < 0 || target >= sorted.length) return;
-
     [sorted[idx], sorted[target]] = [sorted[target], sorted[idx]];
     const nextSteps = sorted.map((s, i) => ({ ...s, num: i + 1 }));
-    if (!saveSteps(nextSteps)) return;
-
-    steps = nextSteps;
-    if (String(editIdInput.value) === String(id)) {
-      const updated = steps.find((s) => String(s.id) === String(id));
-      if (updated) {
-        stepNum.value = updated.num;
-        formTitle.textContent = `Edit Langkah #${updated.num}`;
-      }
-    }
-    renderList();
-    showToast('Urutan langkah diperbarui', 'success');
+    const ok = await saveStepsToCloud(nextSteps, 'Urutan diperbarui');
+    if (ok) renderList();
   }
 
   function confirmDeleteStep(id) {
@@ -1717,75 +1337,210 @@
     if (!step) return;
     openConfirm({
       title: `Hapus Langkah ${step.num}?`,
-      desc: `Langkah "${step.title}" beserta fotonya akan dihapus dari daftar tutorial.`,
+      desc: `Langkah "${step.title}" akan dihapus dari halaman tutorial publik.`,
       confirmText: 'Hapus',
-      onConfirm: () => {
+      onConfirm: async () => {
         const nextSteps = steps.filter((s) => String(s.id) !== String(id));
-        if (!saveSteps(nextSteps)) return;
-        steps = nextSteps;
-        if (String(editIdInput.value) === String(id)) {
-          resetForm();
-        } else {
-          renderList();
+        const ok = await saveStepsToCloud(nextSteps, 'Langkah dihapus');
+        if (ok) {
+          if (String(editIdInput.value) === String(id)) resetForm();
+          else renderList();
         }
-        showToast('Langkah dihapus');
       }
     });
   }
 
-  function confirmResetDefault() {
+  resetDefaultBtn.addEventListener('click', () => {
     openConfirm({
       title: 'Reset ke Langkah Default?',
-      desc: 'Semua langkah dan foto yang sudah diubah di browser ini akan diganti dengan 4 langkah bawaan.',
+      desc: 'Semua langkah di halaman publik akan diganti dengan 4 langkah bawaan.',
       confirmText: 'Reset Sekarang',
-      onConfirm: () => {
-        const nextSteps = JSON.parse(JSON.stringify(DEFAULT_STEPS));
-        if (!saveSteps(nextSteps)) return;
-        steps = nextSteps;
-        resetForm();
-        showToast('Langkah direset ke default', 'success');
+      onConfirm: async () => {
+        const ok = await saveStepsToCloud(DEFAULT_STEPS, 'Direset ke default');
+        if (ok) resetForm();
       }
     });
+  });
+
+  // Migrasi data lama localStorage -> Vercel Blob
+  function readLegacyLocal() {
+    try {
+      const raw = localStorage.getItem(LEGACY_KEY);
+      if (!raw) return null;
+      const arr = JSON.parse(raw);
+      return Array.isArray(arr) && arr.length ? arr : null;
+    } catch {
+      return null;
+    }
   }
 
-  resetDefaultBtn.addEventListener('click', confirmResetDefault);
+  function renderMigrationBox() {
+    const legacy = readLegacyLocal();
+    const loggedIn = !!adminPassword && !dashboardView.hidden;
 
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const data = {
-      num: Math.max(1, parseInt(stepNum.value, 10) || 1),
-      title: stepTitle.value.trim(),
-      desc: stepDesc.value.trim(),
-      image: currentImage
-    };
-
-    if (!data.title || !data.desc) {
-      showToast('Judul dan deskripsi wajib diisi', 'error');
+    if (!legacy && !loggedIn) {
+      migrationBox.hidden = true;
       return;
     }
 
-    const editId = editIdInput.value;
-    let nextSteps;
-    let msg;
-
-    if (editId) {
-      nextSteps = steps.map((s) => (String(s.id) === String(editId) ? { ...s, ...data } : s));
-      msg = 'Perubahan disimpan';
+    migrationBox.hidden = false;
+    if (legacy) {
+      const imgCount = legacy.filter((s) => String(s.image || s.image_url || '').trim()).length;
+      migrationInfo.innerHTML = migratedOk
+        ? `<strong>Selesai!</strong> ${legacy.length} langkah sudah tayang publik. Cek <code>/tutorial.html</code> dari HP lain/Incognito, lalu hapus salinan lokal bila sudah aman.`
+        : `<strong>Ditemukan ${legacy.length} langkah lama</strong> (${imgCount} berfoto) di browser ini. ${loggedIn ? 'Klik <strong>Pindahkan ke Publik</strong> agar semua foto otomatis diunggah dan tayang.' : 'Klik <strong>Backup JSON</strong> dulu agar aman, atau login untuk langsung pindahkan.'}`;
+      migrateBtn.hidden = !loggedIn;
+      backupBtn.hidden = false;
+      importJsonBtn.hidden = !loggedIn;
+      clearLocalBtn.hidden = !migratedOk;
     } else {
-      const newId = steps.length ? Math.max(...steps.map((s) => Number(s.id) || 0)) + 1 : 1;
-      nextSteps = [...steps, { id: newId, ...data }];
-      msg = 'Langkah ditambahkan';
+      migrationInfo.innerHTML = 'Punya file backup tutorial (<code>.json</code>)? Klik <strong>Impor JSON</strong> untuk langsung publikasikan.';
+      migrateBtn.hidden = true;
+      backupBtn.hidden = true;
+      importJsonBtn.hidden = false;
+      clearLocalBtn.hidden = true;
     }
+  }
 
-    if (!saveSteps(nextSteps)) return;
-    steps = nextSteps;
-    resetForm();
-    showToast(msg, 'success');
+  function downloadBackup(data) {
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'backup-tutorial-jester.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast('Backup JSON diunduh', 'success');
+  }
+
+  function dataUrlToBlob(dataUrl) {
+    const idx = dataUrl.indexOf(',');
+    const header = dataUrl.slice(0, idx);
+    const b64 = dataUrl.slice(idx + 1).replace(/\s+/g, '');
+    const mimeMatch = header.match(/data:([^;]+);base64/i);
+    const mime = (mimeMatch ? mimeMatch[1] : 'image/png').toLowerCase();
+    const binary = atob(b64);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return new Blob([bytes], { type: mime });
+  }
+
+  async function migrateArray(arr) {
+    if (!adminPassword) {
+      showToast('Login admin terlebih dahulu', 'error');
+      return;
+    }
+    migrateBtn.disabled = true;
+    importJsonBtn.disabled = true;
+
+    try {
+      const sorted = sortSteps(arr);
+      const ready = [];
+      for (let i = 0; i < sorted.length; i++) {
+        const s = sorted[i];
+        const num = Math.max(1, parseInt(s.num, 10) || (i + 1));
+        const title = String(s.title ?? '').trim() || `Langkah ${num}`;
+        const desc = String(s.desc ?? s.description ?? '').trim() || '-';
+        const rawImg = String(s.image || s.image_url || '').trim();
+        let finalUrl = '';
+
+        migrationInfo.innerHTML = `<strong>Memindahkan langkah ${i + 1} dari ${sorted.length}...</strong> Mohon tunggu.`;
+
+        if (/^data:image\//i.test(rawImg)) {
+          const blob = dataUrlToBlob(rawImg);
+          const compressedUrl = await prepareImageDataUrl(blob);
+          const up = await uploadImageDataUrl(compressedUrl);
+          finalUrl = up.url;
+        } else if (isSafeImageSrc(rawImg)) {
+          finalUrl = rawImg;
+        }
+
+        ready.push({
+          id: String(s.id || `${Date.now()}-${i}`),
+          num,
+          title,
+          desc,
+          image: finalUrl
+        });
+      }
+
+      const ok = await saveStepsToCloud(ready, `Berhasil mempublikasikan ${ready.length} langkah`);
+      if (ok) {
+        migratedOk = true;
+        resetForm();
+      }
+    } catch (err) {
+      if (err.message !== 'Unauthorized') {
+        showToast(`Gagal migrasi: ${err.message}`, 'error');
+      }
+    } finally {
+      migrateBtn.disabled = false;
+      importJsonBtn.disabled = false;
+      renderMigrationBox();
+    }
+  }
+
+  migrateBtn.addEventListener('click', () => {
+    const legacy = readLegacyLocal();
+    if (!legacy) return;
+    openConfirm({
+      title: `Pindahkan ${legacy.length} Langkah Lama?`,
+      desc: 'Foto dan teks di browser ini akan diunggah ke Vercel Blob dan menggantikan daftar langkah yang saat ini tayang.',
+      confirmText: 'Pindahkan Sekarang',
+      onConfirm: () => migrateArray(legacy)
+    });
   });
 
-  cancelBtn.addEventListener('click', resetForm);
+  backupBtn.addEventListener('click', () => {
+    const legacy = readLegacyLocal();
+    if (legacy) downloadBackup(legacy);
+  });
 
-  resetForm();
+  importJsonBtn.addEventListener('click', () => importJsonInput.click());
+  importJsonInput.addEventListener('change', async (e) => {
+    const f = e.target.files?.[0];
+    importJsonInput.value = '';
+    if (!f) return;
+    try {
+      const arr = JSON.parse(await f.text());
+      if (!Array.isArray(arr) || !arr.length) throw new Error('Isi file JSON kosong atau tidak valid.');
+      await migrateArray(arr);
+    } catch (err) {
+      showToast(err.message || 'Gagal membaca JSON', 'error');
+    }
+  });
+
+  clearLocalBtn.addEventListener('click', () => {
+    openConfirm({
+      title: 'Hapus Salinan Lokal?',
+      desc: 'Pastikan halaman /tutorial.html sudah tampil lengkap dari HP lain atau mode Incognito sebelum menghapus.',
+      confirmText: 'Hapus Lokal',
+      onConfirm: () => {
+        localStorage.removeItem(LEGACY_KEY);
+        migratedOk = false;
+        showToast('Salinan lokal dihapus');
+        renderMigrationBox();
+      }
+    });
+  });
+
+  // Boot
+  async function init() {
+    renderMigrationBox();
+    const savedPw = sessionStorage.getItem(PW_SESSION_KEY);
+    if (savedPw) {
+      try {
+        await verifyAndEnter(savedPw);
+      } catch {
+        handleUnauthorized('');
+        setLoginError('');
+      }
+    }
+  }
+
+  init();
 </script>
 </body>
 </html>
