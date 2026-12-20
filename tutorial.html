@@ -6,6 +6,7 @@
 <title>Cara Instal — Jester Project</title>
 <style>
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  [hidden] { display: none !important; }
 
   :root {
     --bg: #f4f6f9;
@@ -21,6 +22,12 @@
     --accent-hover: #1d4ed8;
     --accent-soft: #eff6ff;
     --accent-border: #bfdbfe;
+    --success: #16a34a;
+    --success-soft: #f0fdf4;
+    --success-border: #bbf7d0;
+    --warn-bg: #fffbeb;
+    --warn-border: #fde68a;
+    --warn-text: #92400e;
     --screen-bg: #0f172a;
     --bezel-bg: #1e293b;
     --header-bg: rgba(255, 255, 255, 0.85);
@@ -46,6 +53,12 @@
       --accent-hover: #2563eb;
       --accent-soft: rgba(59, 130, 246, 0.14);
       --accent-border: rgba(59, 130, 246, 0.42);
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.12);
+      --success-border: rgba(34, 197, 94, 0.35);
+      --warn-bg: rgba(245, 158, 11, 0.1);
+      --warn-border: rgba(245, 158, 11, 0.32);
+      --warn-text: #fde68a;
       --screen-bg: #06090f;
       --bezel-bg: #1f2937;
       --header-bg: rgba(19, 25, 38, 0.82);
@@ -65,7 +78,6 @@
     flex-direction: column;
   }
 
-  /* Header */
   header {
     background: var(--header-bg);
     backdrop-filter: blur(12px);
@@ -95,6 +107,7 @@
     letter-spacing: -0.02em;
     color: var(--text);
     text-decoration: none;
+    white-space: nowrap;
   }
 
   .brand-mark {
@@ -110,10 +123,26 @@
     box-shadow: 0 4px 10px -2px rgba(37, 99, 235, 0.45);
   }
 
-  .brand span {
+  .brand-sub { color: var(--muted); font-weight: 500; }
+  .header-right { display: flex; align-items: center; gap: 8px; }
+
+  .live-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 600;
     color: var(--muted);
-    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    white-space: nowrap;
   }
+
+  .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+  .live-chip.connected { color: var(--success); background: var(--success-soft); border-color: var(--success-border); }
+  .live-chip.connected .live-dot { background: var(--success); box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22); }
 
   .back-link {
     display: inline-flex;
@@ -127,34 +156,32 @@
     border-radius: 999px;
     border: 1px solid var(--border);
     background: var(--surface);
+    white-space: nowrap;
     transition: background .15s, color .15s, border-color .15s;
   }
 
-  .back-link:hover {
-    background: var(--surface-hover);
-    color: var(--text);
-    border-color: var(--border-strong);
-  }
-
+  .back-link:hover { background: var(--surface-hover); color: var(--text); border-color: var(--border-strong); }
   .back-link svg { width: 14px; height: 14px; }
 
-  /* Layout */
-  main {
-    width: 100%;
-    max-width: 980px;
-    margin: 0 auto;
-    padding: 24px 20px 48px;
-    flex: 1;
-  }
+  main { width: 100%; max-width: 980px; margin: 0 auto; padding: 24px 20px 48px; flex: 1; }
 
-  .intro-mobile {
+  .notice-banner {
     margin-bottom: 18px;
+    padding: 13px 16px;
+    border-radius: var(--radius-md);
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    color: var(--warn-text);
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
   }
 
-  .intro-desktop {
-    display: none;
-    margin-bottom: 20px;
-  }
+  .intro-mobile { margin-bottom: 18px; }
+  .intro-desktop { display: none; margin-bottom: 20px; }
 
   .version-pill {
     display: inline-flex;
@@ -162,7 +189,6 @@
     gap: 6px;
     font-size: 11.5px;
     font-weight: 600;
-    letter-spacing: 0.01em;
     color: var(--accent);
     background: var(--accent-soft);
     border: 1px solid var(--accent-border);
@@ -171,40 +197,12 @@
     margin-bottom: 10px;
   }
 
-  .version-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--accent);
-  }
+  .version-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .page-title { font-size: 24px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; margin-bottom: 6px; }
+  .page-subtitle { font-size: 14px; color: var(--muted); line-height: 1.5; }
 
-  .page-title {
-    font-size: 24px;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.2;
-    margin-bottom: 6px;
-  }
-
-  .page-subtitle {
-    font-size: 14px;
-    color: var(--muted);
-    line-height: 1.5;
-  }
-
-  .tutorial-layout {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  /* Preview column */
-  .preview-col {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
-  }
+  .tutorial-layout { display: flex; flex-direction: column; gap: 20px; }
+  .preview-col { display: flex; flex-direction: column; align-items: center; gap: 14px; }
 
   .device-frame {
     position: relative;
@@ -238,9 +236,7 @@
     will-change: transform;
   }
 
-  .slider-track.is-dragging {
-    transition: none;
-  }
+  .slider-track.is-dragging { transition: none; }
 
   .slide {
     flex: 0 0 100%;
@@ -263,7 +259,6 @@
     cursor: zoom-in;
   }
 
-  /* Placeholder for missing images */
   .slide-placeholder {
     width: 100%;
     height: 100%;
@@ -302,22 +297,9 @@
   }
 
   .placeholder-icon svg { width: 30px; height: 30px; }
+  .placeholder-title { font-size: 15px; font-weight: 700; color: #f8fafc; line-height: 1.35; }
+  .placeholder-note { font-size: 12px; color: #94a3b8; max-width: 210px; line-height: 1.45; }
 
-  .placeholder-title {
-    font-size: 15px;
-    font-weight: 700;
-    color: #f8fafc;
-    line-height: 1.35;
-  }
-
-  .placeholder-note {
-    font-size: 12px;
-    color: #94a3b8;
-    max-width: 210px;
-    line-height: 1.45;
-  }
-
-  /* Slider controls bar (below image — zero overlap) */
   .slider-controls {
     width: 100%;
     max-width: 340px;
@@ -343,53 +325,19 @@
     display: grid;
     place-items: center;
     flex-shrink: 0;
-    transition: background .15s, border-color .15s, color .15s, opacity .15s, transform .1s;
+    transition: background .15s, border-color .15s, color .15s, opacity .15s;
   }
 
-  .ctrl-btn:hover:not(:disabled) {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-  }
-
-  .ctrl-btn:active:not(:disabled) { transform: scale(0.94); }
+  .ctrl-btn:hover:not(:disabled) { background: var(--accent); border-color: var(--accent); color: #fff; }
   .ctrl-btn:disabled { opacity: .35; cursor: not-allowed; }
   .ctrl-btn svg { width: 16px; height: 16px; }
 
-  .ctrl-center {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-  }
-
-  .dots {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 999px;
-    border: none;
-    padding: 0;
-    background: var(--border-strong);
-    cursor: pointer;
-    transition: width .25s ease, background .2s ease;
-  }
-
+  .ctrl-center { display: flex; align-items: center; gap: 10px; min-width: 0; overflow: hidden; }
+  .dots { display: flex; align-items: center; gap: 6px; overflow-x: auto; }
+  .dot { width: 7px; height: 7px; flex-shrink: 0; border-radius: 999px; border: none; padding: 0; background: var(--border-strong); cursor: pointer; transition: width .25s ease, background .2s ease; }
   .dot:hover { background: var(--muted); }
   .dot.active { width: 22px; background: var(--accent); }
-
-  .counter-text {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
+  .counter-text { font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
   .zoom-btn {
     display: inline-flex;
@@ -406,15 +354,9 @@
     transition: color .15s, background .15s;
   }
 
-  .zoom-btn:hover {
-    color: var(--accent);
-    background: var(--accent-soft);
-  }
-
-  .zoom-btn[hidden] { display: none; }
+  .zoom-btn:hover { color: var(--accent); background: var(--accent-soft); }
   .zoom-btn svg { width: 14px; height: 14px; }
 
-  /* Active step card (mobile) */
   .active-caption {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -426,87 +368,19 @@
     box-shadow: var(--shadow-sm);
   }
 
-  .step-badge {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: var(--accent);
-    color: #fff;
-    font-size: 14px;
-    font-weight: 700;
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-  }
-
+  .step-badge { width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 14px; font-weight: 700; display: grid; place-items: center; flex-shrink: 0; }
   .active-caption-body { min-width: 0; flex: 1; }
+  .active-caption-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); margin-bottom: 2px; }
+  .active-caption h3 { font-size: 15.5px; font-weight: 700; line-height: 1.35; margin-bottom: 4px; color: var(--text); }
+  .active-caption p { font-size: 13.5px; color: var(--text-secondary); line-height: 1.5; }
 
-  .active-caption-label {
-    font-size: 11px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--accent);
-    margin-bottom: 2px;
-  }
+  .info-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .progress-wrap { display: flex; flex-direction: column; gap: 6px; }
+  .progress-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 600; color: var(--muted); }
+  .progress-track { height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #2563eb, #3b82f6); border-radius: 999px; transition: width .32s cubic-bezier(.22, 1, .36, 1); }
 
-  .active-caption h3 {
-    font-size: 15.5px;
-    font-weight: 700;
-    line-height: 1.35;
-    margin-bottom: 4px;
-    color: var(--text);
-  }
-
-  .active-caption p {
-    font-size: 13.5px;
-    color: var(--text-secondary);
-    line-height: 1.5;
-  }
-
-  /* Progress bar & interactive step list */
-  .info-col {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    min-width: 0;
-  }
-
-  .progress-wrap {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .progress-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--muted);
-  }
-
-  .progress-track {
-    height: 6px;
-    background: var(--border);
-    border-radius: 999px;
-    overflow: hidden;
-  }
-
-  .progress-fill {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, #2563eb, #3b82f6);
-    border-radius: 999px;
-    transition: width .32s cubic-bezier(.22, 1, .36, 1);
-  }
-
-  .steps-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
+  .steps-list { display: flex; flex-direction: column; gap: 10px; }
 
   .step-item {
     width: 100%;
@@ -525,64 +399,26 @@
     transition: border-color .18s, background .18s, box-shadow .18s;
   }
 
-  .step-item:hover {
-    border-color: var(--border-strong);
-    background: var(--surface-soft);
-  }
-
-  .step-item.active {
-    background: var(--accent-soft);
-    border-color: var(--accent-border);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
-  }
-
-  .step-item-num {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: var(--surface-hover);
-    color: var(--muted);
-    font-size: 13px;
-    font-weight: 700;
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-    margin-top: 1px;
-    transition: background .18s, color .18s;
-  }
-
-  .step-item.active .step-item-num {
-    background: var(--accent);
-    color: #fff;
-  }
-
-  .step-item.done .step-item-num {
-    background: #16a34a;
-    color: #fff;
-  }
-
+  .step-item:hover { border-color: var(--border-strong); background: var(--surface-soft); }
+  .step-item.active { background: var(--accent-soft); border-color: var(--accent-border); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08); }
+  .step-item-num { width: 28px; height: 28px; border-radius: 50%; background: var(--surface-hover); color: var(--muted); font-size: 13px; font-weight: 700; display: grid; place-items: center; flex-shrink: 0; margin-top: 1px; transition: background .18s, color .18s; }
+  .step-item.active .step-item-num { background: var(--accent); color: #fff; }
+  .step-item.done .step-item-num { background: #16a34a; color: #fff; }
   .step-item-content { min-width: 0; flex: 1; }
+  .step-item-title { font-size: 14px; font-weight: 700; line-height: 1.35; color: var(--text); }
+  .step-item-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.48; margin-top: 3px; }
 
-  .step-item-title {
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 1.35;
-    color: var(--text);
+  .empty-state {
+    padding: 28px 18px;
+    text-align: center;
+    background: var(--surface);
+    border: 1.5px dashed var(--border-strong);
+    border-radius: var(--radius-md);
+    font-size: 13.5px;
+    color: var(--muted);
   }
 
-  .step-item-desc {
-    font-size: 13px;
-    color: var(--text-secondary);
-    line-height: 1.48;
-    margin-top: 3px;
-  }
-
-  /* Actions */
-  .tutorial-actions {
-    display: flex;
-    gap: 10px;
-    margin-top: 4px;
-  }
+  .tutorial-actions { display: flex; gap: 10px; margin-top: 4px; }
 
   .btn {
     display: inline-flex;
@@ -596,49 +432,21 @@
     cursor: pointer;
     text-decoration: none;
     border: 1px solid transparent;
-    transition: background .15s, border-color .15s, transform .1s, box-shadow .15s;
+    transition: background .15s, border-color .15s, transform .1s;
   }
 
+  .btn-sm { padding: 7px 12px; font-size: 12.5px; border-radius: 8px; }
   .btn:active { transform: translateY(1px); }
   .btn svg { width: 17px; height: 17px; flex-shrink: 0; }
-
-  .btn-primary {
-    flex: 1.4;
-    background: var(--accent);
-    color: #fff;
-    box-shadow: 0 6px 16px -6px rgba(37, 99, 235, 0.55);
-  }
-
+  .btn-primary { flex: 1.4; background: var(--accent); color: #fff; box-shadow: 0 6px 16px -6px rgba(37, 99, 235, 0.55); }
   .btn-primary:hover { background: var(--accent-hover); }
+  .btn-outline { flex: 1; background: var(--surface); color: var(--text); border-color: var(--border); }
+  .btn-outline:hover { background: var(--surface-hover); border-color: var(--border-strong); }
 
-  .btn-outline {
-    flex: 1;
-    background: var(--surface);
-    color: var(--text);
-    border-color: var(--border);
-  }
+  .hint { font-size: 12px; color: var(--muted); text-align: center; }
 
-  .btn-outline:hover {
-    background: var(--surface-hover);
-    border-color: var(--border-strong);
-  }
+  footer { text-align: center; font-size: 12px; color: var(--muted); padding: 20px 16px 32px; border-top: 1px solid var(--border); background: var(--surface); }
 
-  .hint {
-    font-size: 12px;
-    color: var(--muted);
-    text-align: center;
-  }
-
-  footer {
-    text-align: center;
-    font-size: 12px;
-    color: var(--muted);
-    padding: 20px 16px 32px;
-    border-top: 1px solid var(--border);
-    background: var(--surface);
-  }
-
-  /* Lightbox modal */
   .lightbox {
     position: fixed;
     inset: 0;
@@ -657,81 +465,30 @@
     transition: opacity .2s ease;
   }
 
-  .lightbox.open {
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  .lightbox-close {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    background: rgba(255, 255, 255, 0.1);
-    color: #fff;
-    cursor: pointer;
-    display: grid;
-    place-items: center;
-    transition: background .15s;
-  }
-
+  .lightbox.open { opacity: 1; pointer-events: auto; }
+  .lightbox-close { position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.1); color: #fff; cursor: pointer; display: grid; place-items: center; }
   .lightbox-close:hover { background: rgba(255, 255, 255, 0.22); }
   .lightbox-close svg { width: 20px; height: 20px; }
+  .lightbox img { max-width: min(94vw, 900px); max-height: 82vh; object-fit: contain; border-radius: 12px; }
+  .lightbox-caption { color: #e2e8f0; font-size: 13.5px; font-weight: 500; text-align: center; max-width: 600px; }
 
-  .lightbox img {
-    max-width: min(94vw, 900px);
-    max-height: 82vh;
-    object-fit: contain;
-    border-radius: 12px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
-  }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-  .lightbox-caption {
-    color: #e2e8f0;
-    font-size: 13.5px;
-    font-weight: 500;
-    text-align: center;
-    max-width: 600px;
-  }
-
-  /* Focus ring for keyboard users */
-  :focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-
-  /* Desktop 2-column layout */
   @media (min-width: 840px) {
     main { padding: 36px 24px 64px; }
     .intro-mobile { display: none; }
     .intro-desktop { display: block; }
-    .active-caption { display: none; }
-
-    .tutorial-layout {
-      display: grid;
-      grid-template-columns: 336px 1fr;
-      gap: 44px;
-      align-items: start;
-    }
-
-    .preview-col {
-      position: sticky;
-      top: 84px;
-    }
-
-    .device-frame {
-      height: min(550px, calc(100vh - 210px));
-    }
-
+    .active-caption { display: none !important; }
+    .tutorial-layout { display: grid; grid-template-columns: 336px 1fr; gap: 44px; align-items: start; }
+    .preview-col { position: sticky; top: 84px; }
+    .device-frame { height: min(550px, calc(100vh - 210px)); }
     .page-title { font-size: 30px; }
     .page-subtitle { font-size: 15px; }
     .hint { text-align: left; }
   }
 
-  @media (max-width: 420px) {
+  @media (max-width: 480px) {
+    .brand-sub { display: none; }
     .header-inner { padding: 12px 16px; }
     main { padding: 20px 16px 40px; }
     .page-title { font-size: 21px; }
@@ -747,16 +504,24 @@
   <div class="header-inner">
     <a href="/" class="brand">
       <span class="brand-mark" aria-hidden="true">J</span>
-      <span>Jester Project <span>/ Tutorial</span></span>
+      <span>Jester Project <span class="brand-sub">/ Tutorial</span></span>
     </a>
-    <a href="/" class="back-link">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-      Kembali
-    </a>
+    <div class="header-right">
+      <span class="live-chip" id="liveChip"><span class="live-dot"></span><span id="liveText">Memuat</span></span>
+      <a href="/" class="back-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Kembali
+      </a>
+    </div>
   </div>
 </header>
 
 <main>
+  <div class="notice-banner" id="noticeBanner" hidden>
+    <span id="noticeText"></span>
+    <button type="button" class="btn btn-outline btn-sm" id="retryBtn">Coba Lagi</button>
+  </div>
+
   <div class="intro-mobile">
     <span class="version-pill"><span class="version-dot"></span>APK • v42.0.5</span>
     <h1 class="page-title">Cara Instal APK</h1>
@@ -764,7 +529,6 @@
   </div>
 
   <div class="tutorial-layout">
-    <!-- Left / Top: Phone preview slider -->
     <section class="preview-col" aria-label="Pratinjau langkah instalasi">
       <div class="device-frame">
         <div class="slider-viewport" id="slider">
@@ -776,13 +540,11 @@
         <button type="button" class="ctrl-btn" id="prevBtn" aria-label="Langkah sebelumnya" disabled>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
-
         <div class="ctrl-center">
           <div class="dots" id="dots" role="tablist" aria-label="Pilih langkah"></div>
-          <span class="counter-text" id="counter">1 / 4</span>
+          <span class="counter-text" id="counter">0 / 0</span>
         </div>
-
-        <button type="button" class="ctrl-btn" id="nextBtn" aria-label="Langkah selanjutnya">
+        <button type="button" class="ctrl-btn" id="nextBtn" aria-label="Langkah selanjutnya" disabled>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
         </button>
       </div>
@@ -793,17 +555,15 @@
       </button>
     </section>
 
-    <!-- Mobile active caption (hidden on desktop to avoid duplicate text) -->
-    <div class="active-caption" id="activeCaption" aria-live="polite">
+    <div class="active-caption" id="activeCaption" aria-live="polite" hidden>
       <span class="step-badge" id="captionNum">1</span>
       <div class="active-caption-body">
-        <div class="active-caption-label" id="captionLabel">Langkah 1 dari 4</div>
+        <div class="active-caption-label" id="captionLabel">Langkah 1</div>
         <h3 id="captionTitle"></h3>
         <p id="captionDesc"></p>
       </div>
     </div>
 
-    <!-- Right / Bottom: Title, progress, interactive step list, actions -->
     <section class="info-col">
       <div class="intro-desktop">
         <span class="version-pill"><span class="version-dot"></span>APK • v42.0.5</span>
@@ -814,9 +574,9 @@
       <div class="progress-wrap">
         <div class="progress-meta">
           <span>Progres panduan</span>
-          <span id="progressLabel">Langkah 1 dari 4</span>
+          <span id="progressLabel">Memuat panduan...</span>
         </div>
-        <div class="progress-track" role="progressbar" id="progressBar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1">
+        <div class="progress-track" role="progressbar" id="progressBar" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0">
           <div class="progress-fill" id="progressFill"></div>
         </div>
       </div>
@@ -841,7 +601,6 @@
 
 <footer>© 2026 Jester Project</footer>
 
-<!-- Lightbox for zooming screenshots -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau gambar diperbesar">
   <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Tutup pratinjau">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -851,13 +610,7 @@
 </div>
 
 <script>
-  const STORAGE_KEY = 'jester_tutorial_steps';
-  const DEFAULT_STEPS = [
-    { id: 1, num: 1, title: "Download file APK", desc: "Tekan tombol Download APK di halaman utama, lalu tunggu hingga file selesai diunduh.", image: "" },
-    { id: 2, num: 2, title: "Buka file yang diunduh", desc: "Buka notifikasi atau aplikasi File Manager, lalu ketuk file Jester-Project-v42.0.5.apk.", image: "" },
-    { id: 3, num: 3, title: "Izinkan instalasi", desc: "Jika muncul peringatan, aktifkan \"Install from unknown sources\" / \"Izinkan dari sumber ini\".", image: "" },
-    { id: 4, num: 4, title: "Instal dan buka", desc: "Tekan Install, tunggu proses selesai, lalu buka aplikasi Jester Project dari layar utama.", image: "" }
-  ];
+  const POLL_INTERVAL_MS = 20000;
 
   const STEP_ICONS = [
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
@@ -866,52 +619,11 @@
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>'
   ];
 
-  function loadSteps() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const data = JSON.parse(raw);
-        if (Array.isArray(data) && data.length) {
-          return [...data].sort((a, b) => (Number(a.num) || 0) - (Number(b.num) || 0));
-        }
-      }
-    } catch (e) {}
-    return [...DEFAULT_STEPS].sort((a, b) => a.num - b.num);
-  }
-
-  function escapeHtml(str) {
-    return String(str ?? '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
-  }
-
-  function isSafeImageSrc(src) {
-    if (typeof src !== 'string') return false;
-    const trimmed = src.trim();
-    if (!trimmed) return false;
-    if (/^data:image\/(png|jpe?g|webp|gif|avif|bmp);/i.test(trimmed)) return true;
-    if (/^https?:\/\//i.test(trimmed)) return true;
-    if (/^(\/|\.\/|\.\.\/)/.test(trimmed)) return true;
-    return !trimmed.includes(':') && !trimmed.startsWith('//');
-  }
-
-  function buildPlaceholderHtml(stepNum, title, index) {
-    const icon = STEP_ICONS[index % STEP_ICONS.length];
-    return `
-      <div class="slide-placeholder">
-        <span class="placeholder-badge">Langkah ${escapeHtml(stepNum)}</span>
-        <div class="placeholder-icon" aria-hidden="true">${icon}</div>
-        <div class="placeholder-title">${escapeHtml(title)}</div>
-        <div class="placeholder-note">Belum ada foto untuk langkah ini.</div>
-      </div>
-    `;
-  }
-
-  const stepsData = loadSteps();
-  const total = stepsData.length;
+  const liveChip = document.getElementById('liveChip');
+  const liveText = document.getElementById('liveText');
+  const noticeBanner = document.getElementById('noticeBanner');
+  const noticeText = document.getElementById('noticeText');
+  const retryBtn = document.getElementById('retryBtn');
 
   const track = document.getElementById('track');
   const slider = document.getElementById('slider');
@@ -921,6 +633,7 @@
   const counterEl = document.getElementById('counter');
   const zoomBtn = document.getElementById('zoomBtn');
 
+  const activeCaption = document.getElementById('activeCaption');
   const captionNum = document.getElementById('captionNum');
   const captionLabel = document.getElementById('captionLabel');
   const captionTitle = document.getElementById('captionTitle');
@@ -936,89 +649,166 @@
   const lightboxCaption = document.getElementById('lightboxCaption');
   const lightboxClose = document.getElementById('lightboxClose');
 
-  let current = 0;
+  let stepsData = [];
   let activeImages = [];
+  let current = 0;
+  let lastSignature = '';
+  let isFetching = false;
 
-  // Build slides, dots, and interactive step cards
-  track.innerHTML = '';
-  dotsContainer.innerHTML = '';
-  stepsList.innerHTML = '';
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
 
-  stepsData.forEach((step, index) => {
-    const num = step.num ?? (index + 1);
-    const title = step.title ?? '';
-    const desc = step.desc ?? '';
-    const hasValidImg = isSafeImageSrc(step.image);
-    activeImages[index] = hasValidImg ? step.image.trim() : '';
+  function isSafeImageSrc(src) {
+    if (typeof src !== 'string') return false;
+    const t = src.trim();
+    if (!t) return false;
+    if (/^https?:\/\//i.test(t)) return true;
+    if (/^(\/|\.\/|\.\.\/)/.test(t)) return true;
+    return !t.includes(':') && !t.startsWith('//');
+  }
 
-    // Slide
-    const slide = document.createElement('div');
-    slide.className = 'slide';
-    if (hasValidImg) {
-      const img = document.createElement('img');
-      img.src = activeImages[index];
-      img.alt = `Langkah ${num}: ${title}`;
-      img.loading = index === 0 ? 'eager' : 'lazy';
-      img.addEventListener('error', () => {
-        activeImages[index] = '';
-        slide.innerHTML = buildPlaceholderHtml(num, title, index);
-        if (index === current) updateZoomButton();
-      });
-      img.addEventListener('click', () => {
-        if (!justDragged && activeImages[index]) openLightbox(index);
-      });
-      slide.appendChild(img);
-    } else {
-      slide.innerHTML = buildPlaceholderHtml(num, title, index);
+  function setStatus(ok, label) {
+    liveChip.classList.toggle('connected', ok);
+    liveText.textContent = label;
+  }
+
+  function showNotice(msg) {
+    if (!msg) {
+      noticeBanner.hidden = true;
+      return;
     }
-    track.appendChild(slide);
+    noticeText.textContent = msg;
+    noticeBanner.hidden = false;
+  }
 
-    // Dot
-    const dot = document.createElement('button');
-    dot.type = 'button';
-    dot.className = 'dot';
-    dot.setAttribute('role', 'tab');
-    dot.setAttribute('aria-label', `Langkah ${num}: ${title}`);
-    dot.addEventListener('click', () => goTo(index));
-    dotsContainer.appendChild(dot);
-
-    // Interactive list card
-    const item = document.createElement('button');
-    item.type = 'button';
-    item.className = 'step-item';
-    item.innerHTML = `
-      <span class="step-item-num">${escapeHtml(num)}</span>
-      <span class="step-item-content">
-        <div class="step-item-title">${escapeHtml(title)}</div>
-        <div class="step-item-desc">${escapeHtml(desc)}</div>
-      </span>
+  function buildPlaceholderHtml(badgeText, title, note, index) {
+    const icon = STEP_ICONS[index % STEP_ICONS.length];
+    return `
+      <div class="slide-placeholder">
+        <span class="placeholder-badge">${escapeHtml(badgeText)}</span>
+        <div class="placeholder-icon" aria-hidden="true">${icon}</div>
+        <div class="placeholder-title">${escapeHtml(title)}</div>
+        <div class="placeholder-note">${escapeHtml(note)}</div>
+      </div>
     `;
-    item.addEventListener('click', () => goTo(index));
-    stepsList.appendChild(item);
-  });
-
-  const dots = dotsContainer.querySelectorAll('.dot');
-  const stepItems = stepsList.querySelectorAll('.step-item');
-  progressBar.setAttribute('aria-valuemax', String(total));
+  }
 
   function updateZoomButton() {
-    zoomBtn.hidden = !activeImages[current];
+    zoomBtn.hidden = !stepsData.length || !activeImages[current];
+  }
+
+  function renderSteps(rawSteps) {
+    const sorted = [...rawSteps].sort((a, b) => (Number(a.num) || 0) - (Number(b.num) || 0));
+    const sig = JSON.stringify(sorted);
+    if (sig === lastSignature) return;
+    lastSignature = sig;
+    stepsData = sorted;
+
+    const total = stepsData.length;
+    track.innerHTML = '';
+    dotsContainer.innerHTML = '';
+    stepsList.innerHTML = '';
+    activeImages = [];
+
+    if (!total) {
+      track.style.transform = 'translateX(0%)';
+      const emptySlide = document.createElement('div');
+      emptySlide.className = 'slide';
+      emptySlide.innerHTML = buildPlaceholderHtml('Panduan', 'Belum ada langkah tutorial', 'Admin belum mempublikasikan langkah instalasi.', 0);
+      track.appendChild(emptySlide);
+      stepsList.innerHTML = '<div class="empty-state">Belum ada langkah tutorial yang dipublikasikan.</div>';
+      prevBtn.disabled = true;
+      nextBtn.disabled = true;
+      counterEl.textContent = '0 / 0';
+      progressLabel.textContent = '0 langkah';
+      progressFill.style.width = '0%';
+      progressBar.setAttribute('aria-valuemax', '1');
+      progressBar.setAttribute('aria-valuenow', '0');
+      activeCaption.hidden = true;
+      zoomBtn.hidden = true;
+      if (lightbox.classList.contains('open')) closeLightbox();
+      return;
+    }
+
+    stepsData.forEach((step, index) => {
+      const num = step.num ?? (index + 1);
+      const title = step.title ?? '';
+      const desc = step.desc ?? step.description ?? '';
+      const rawImg = step.image ?? step.image_url ?? '';
+      const hasImg = isSafeImageSrc(rawImg);
+      activeImages[index] = hasImg ? rawImg.trim() : '';
+
+      const slide = document.createElement('div');
+      slide.className = 'slide';
+      if (hasImg) {
+        const img = document.createElement('img');
+        img.src = activeImages[index];
+        img.alt = `Langkah ${num}: ${title}`;
+        img.loading = index === 0 ? 'eager' : 'lazy';
+        img.addEventListener('error', () => {
+          activeImages[index] = '';
+          slide.innerHTML = buildPlaceholderHtml(`Langkah ${num}`, title, 'Foto belum dapat dimuat.', index);
+          if (index === current) updateZoomButton();
+        });
+        img.addEventListener('click', () => {
+          if (!justDragged && activeImages[index]) openLightbox(index);
+        });
+        slide.appendChild(img);
+      } else {
+        slide.innerHTML = buildPlaceholderHtml(`Langkah ${num}`, title, 'Belum ada foto untuk langkah ini.', index);
+      }
+      track.appendChild(slide);
+
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'dot';
+      dot.setAttribute('role', 'tab');
+      dot.setAttribute('aria-label', `Langkah ${num}: ${title}`);
+      dot.addEventListener('click', () => goTo(index));
+      dotsContainer.appendChild(dot);
+
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'step-item';
+      item.innerHTML = `
+        <span class="step-item-num">${escapeHtml(num)}</span>
+        <span class="step-item-content">
+          <div class="step-item-title">${escapeHtml(title)}</div>
+          <div class="step-item-desc">${escapeHtml(desc)}</div>
+        </span>
+      `;
+      item.addEventListener('click', () => goTo(index));
+      stepsList.appendChild(item);
+    });
+
+    activeCaption.hidden = false;
+    progressBar.setAttribute('aria-valuemax', String(total));
+    goTo(Math.min(current, total - 1));
   }
 
   function goTo(index) {
+    const total = stepsData.length;
+    if (!total) return;
+
     current = Math.max(0, Math.min(index, total - 1));
     const step = stepsData[current];
     const num = step.num ?? (current + 1);
 
     track.style.transform = `translateX(-${current * 100}%)`;
 
-    dots.forEach((d, i) => {
+    dotsContainer.querySelectorAll('.dot').forEach((d, i) => {
       const isActive = i === current;
       d.classList.toggle('active', isActive);
       d.setAttribute('aria-selected', String(isActive));
     });
 
-    stepItems.forEach((item, i) => {
+    stepsList.querySelectorAll('.step-item').forEach((item, i) => {
       item.classList.toggle('active', i === current);
       item.classList.toggle('done', i < current);
       item.setAttribute('aria-current', i === current ? 'step' : 'false');
@@ -1031,7 +821,7 @@
     captionNum.textContent = num;
     captionLabel.textContent = `Langkah ${current + 1} dari ${total}`;
     captionTitle.textContent = step.title ?? '';
-    captionDesc.textContent = step.desc ?? '';
+    captionDesc.textContent = step.desc ?? step.description ?? '';
 
     const pct = ((current + 1) / total) * 100;
     progressLabel.textContent = `Langkah ${current + 1} dari ${total}`;
@@ -1041,13 +831,36 @@
     updateZoomButton();
   }
 
+  async function loadTutorial() {
+    if (isFetching) return;
+    isFetching = true;
+    try {
+      const resp = await fetch(`/api/tutorial?t=${Date.now()}`, { cache: 'no-store' });
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok || !Array.isArray(data.steps)) {
+        throw new Error(data.error || `Error ${resp.status}`);
+      }
+      renderSteps(data.steps);
+      setStatus(true, 'Publik');
+      showNotice('');
+    } catch (err) {
+      setStatus(false, 'Terputus');
+      showNotice(`Gagal memuat panduan: ${err.message}`);
+      if (!stepsData.length) {
+        progressLabel.textContent = 'Gagal memuat';
+      }
+    } finally {
+      isFetching = false;
+    }
+  }
+
+  retryBtn.addEventListener('click', loadTutorial);
   prevBtn.addEventListener('click', () => goTo(current - 1));
   nextBtn.addEventListener('click', () => goTo(current + 1));
   zoomBtn.addEventListener('click', () => {
     if (activeImages[current]) openLightbox(current);
   });
 
-  // Lightbox
   function openLightbox(index) {
     const step = stepsData[index];
     const num = step.num ?? (index + 1);
@@ -1068,7 +881,6 @@
     if (e.target === lightbox) closeLightbox();
   });
 
-  // Smooth swipe / drag (touch & mouse)
   let pointerId = null;
   let startX = 0;
   let startY = 0;
@@ -1077,6 +889,7 @@
   let justDragged = false;
 
   slider.addEventListener('pointerdown', (e) => {
+    if (!stepsData.length) return;
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     pointerId = e.pointerId;
     startX = e.clientX;
@@ -1095,12 +908,11 @@
       axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
       if (axis === 'x') track.classList.add('is-dragging');
     }
-
     if (axis !== 'x') return;
     dragDx = dx;
 
     const atStart = current === 0 && dx > 0;
-    const atEnd = current === total - 1 && dx < 0;
+    const atEnd = current === stepsData.length - 1 && dx < 0;
     const visualDx = (atStart || atEnd) ? dx * 0.28 : dx;
     track.style.transform = `translateX(calc(-${current * 100}% + ${visualDx}px))`;
   });
@@ -1129,22 +941,27 @@
   window.addEventListener('pointerup', endDrag);
   window.addEventListener('pointercancel', endDrag);
 
-  // Keyboard navigation
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && lightbox.classList.contains('open')) {
       closeLightbox();
       return;
     }
-    if (lightbox.classList.contains('open')) return;
-    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-
+    if (lightbox.classList.contains('open') || !stepsData.length) return;
     if (e.key === 'ArrowLeft') goTo(current - 1);
     else if (e.key === 'ArrowRight') goTo(current + 1);
     else if (e.key === 'Home') goTo(0);
-    else if (e.key === 'End') goTo(total - 1);
+    else if (e.key === 'End') goTo(stepsData.length - 1);
   });
 
-  goTo(0);
+  loadTutorial();
+
+  setInterval(() => {
+    if (!document.hidden) loadTutorial();
+  }, POLL_INTERVAL_MS);
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) loadTutorial();
+  });
 </script>
 </body>
 </html>
