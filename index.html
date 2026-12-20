@@ -6,6 +6,7 @@
 <title>Jester Project — Download</title>
 <style>
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  [hidden] { display: none !important; }
 
   :root {
     --bg: #f4f6f9;
@@ -75,7 +76,6 @@
     flex-direction: column;
   }
 
-  /* Header */
   header {
     background: var(--header-bg);
     backdrop-filter: blur(12px);
@@ -122,16 +122,7 @@
     box-shadow: 0 4px 10px -2px rgba(37, 99, 235, 0.45);
   }
 
-  .brand-sub {
-    color: var(--muted);
-    font-weight: 500;
-  }
-
-  .header-links {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
+  .brand-sub { color: var(--muted); font-weight: 500; }
 
   .nav-pill {
     font-size: 13px;
@@ -146,38 +137,11 @@
     transition: background .15s, color .15s, border-color .15s;
   }
 
-  .nav-pill:hover {
-    background: var(--surface-hover);
-    color: var(--text);
-    border-color: var(--border-strong);
-  }
+  .nav-pill:hover { background: var(--surface-hover); color: var(--text); border-color: var(--border-strong); }
 
-  .nav-pill--quiet {
-    border-color: transparent;
-    background: transparent;
-  }
+  main { width: 100%; max-width: 980px; margin: 0 auto; padding: 28px 20px 56px; flex: 1; }
+  .page-grid { display: flex; flex-direction: column; gap: 18px; }
 
-  .nav-pill--quiet:hover {
-    background: var(--surface-hover);
-    border-color: var(--border);
-  }
-
-  /* Main layout */
-  main {
-    width: 100%;
-    max-width: 980px;
-    margin: 0 auto;
-    padding: 28px 20px 56px;
-    flex: 1;
-  }
-
-  .page-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-  }
-
-  /* Hero file card */
   .file-card {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -186,11 +150,7 @@
     box-shadow: var(--shadow-md);
   }
 
-  .file-head {
-    display: flex;
-    gap: 18px;
-    align-items: center;
-  }
+  .file-head { display: flex; gap: 18px; align-items: center; }
 
   .file-icon {
     width: 72px;
@@ -205,79 +165,19 @@
     box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.25);
   }
 
-  .file-icon img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
+  .file-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .file-icon-fallback { color: #fff; font-size: 28px; font-weight: 800; letter-spacing: -0.04em; }
 
-  .file-icon-fallback {
-    color: #fff;
-    font-size: 28px;
-    font-weight: 800;
-    letter-spacing: -0.04em;
-  }
-
-  .file-info {
-    min-width: 0;
-    flex: 1;
-  }
-
-  .badge-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-    margin-bottom: 8px;
-  }
-
-  .pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 11.5px;
-    font-weight: 600;
-    padding: 3px 9px;
-    border-radius: 999px;
-    white-space: nowrap;
-  }
-
-  .pill-version {
-    color: var(--accent);
-    background: var(--accent-soft);
-    border: 1px solid var(--accent-border);
-  }
-
-  .pill-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--accent);
-  }
-
-  .pill-verified {
-    color: var(--success);
-    background: var(--success-soft);
-    border: 1px solid var(--success-border);
-  }
-
+  .file-info { min-width: 0; flex: 1; }
+  .badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+  .pill { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .pill-version { color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-border); }
+  .pill-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .pill-verified { color: var(--success); background: var(--success-soft); border: 1px solid var(--success-border); }
   .pill-verified svg { width: 12px; height: 12px; }
 
-  .title-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-  }
-
-  .file-info h1 {
-    font-size: 20px;
-    font-weight: 800;
-    letter-spacing: -0.025em;
-    line-height: 1.25;
-    overflow-wrap: anywhere;
-    color: var(--text);
-  }
+  .title-row { display: flex; align-items: flex-start; gap: 8px; }
+  .file-info h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.25; overflow-wrap: anywhere; color: var(--text); }
 
   .copy-btn {
     width: 30px;
@@ -293,21 +193,10 @@
     transition: color .15s, background .15s, border-color .15s;
   }
 
-  .copy-btn:hover {
-    color: var(--text);
-    background: var(--surface-hover);
-    border-color: var(--border-strong);
-  }
-
-  .copy-btn.copied {
-    color: var(--success);
-    background: var(--success-soft);
-    border-color: var(--success-border);
-  }
-
+  .copy-btn:hover { color: var(--text); background: var(--surface-hover); border-color: var(--border-strong); }
+  .copy-btn.copied { color: var(--success); background: var(--success-soft); border-color: var(--success-border); }
   .copy-btn svg { width: 14px; height: 14px; }
 
-  /* Quick stats strip */
   .meta-strip {
     margin-top: 18px;
     padding: 12px 14px;
@@ -319,51 +208,14 @@
     gap: 10px;
   }
 
-  .meta-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-width: 0;
-  }
+  .meta-item { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .meta-item + .meta-item { border-left: 1px solid var(--border); padding-left: 12px; }
+  .meta-item svg { width: 16px; height: 16px; color: var(--muted); flex-shrink: 0; }
+  .meta-val { font-size: 13px; font-weight: 700; color: var(--text); line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .meta-lbl { font-size: 11px; color: var(--muted); line-height: 1.25; }
 
-  .meta-item + .meta-item {
-    border-left: 1px solid var(--border);
-    padding-left: 12px;
-  }
-
-  .meta-item svg {
-    width: 16px;
-    height: 16px;
-    color: var(--muted);
-    flex-shrink: 0;
-  }
-
-  .meta-val {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--text);
-    line-height: 1.2;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .meta-lbl {
-    font-size: 11px;
-    color: var(--muted);
-    line-height: 1.25;
-  }
-
-  /* Download controls */
-  .download-section {
-    margin-top: 20px;
-    padding-top: 20px;
-    border-top: 1px solid var(--border);
-  }
-
-  .cta-group {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
+  .download-section { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border); }
+  .cta-group { display: flex; flex-direction: column; gap: 10px; }
 
   .btn {
     display: inline-flex;
@@ -383,45 +235,18 @@
 
   .btn:active:not(:disabled) { transform: translateY(1px); }
   .btn svg { width: 17px; height: 17px; flex-shrink: 0; }
-
-  .btn-primary {
-    background: var(--accent);
-    color: #fff;
-    box-shadow: 0 8px 18px -8px rgba(37, 99, 235, 0.58);
-  }
-
+  .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 8px 18px -8px rgba(37, 99, 235, 0.58); }
   .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
-
-  .btn-primary.is-done {
-    background: var(--success);
-    box-shadow: 0 8px 18px -8px rgba(22, 163, 74, 0.5);
-  }
-
-  .btn-primary:disabled {
-    cursor: wait;
-    opacity: 0.92;
-  }
-
-  .btn-secondary {
-    background: var(--surface);
-    color: var(--text);
-    border-color: var(--border);
-  }
-
-  .btn-secondary:hover {
-    background: var(--surface-hover);
-    border-color: var(--border-strong);
-  }
+  .btn-primary.is-done { background: var(--success); box-shadow: 0 8px 18px -8px rgba(22, 163, 74, 0.5); }
+  .btn-primary:disabled { cursor: wait; opacity: 0.92; }
+  .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+  .btn-secondary:hover { background: var(--surface-hover); border-color: var(--border-strong); }
 
   .btn-icon { display: inline-flex; align-items: center; }
-  .btn-icon[hidden] { display: none; }
 
-  @keyframes spin {
-    to { transform: rotate(360deg); }
-  }
+  @keyframes spin { to { transform: rotate(360deg); } }
   .spin { animation: spin .85s linear infinite; }
 
-  /* Progress bar */
   .progress {
     margin-top: 14px;
     padding: 12px 14px;
@@ -432,244 +257,55 @@
   }
 
   .progress.active { display: block; }
-
-  .progress-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 8px;
-    font-size: 12.5px;
-    font-weight: 600;
-  }
-
+  .progress-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 12.5px; font-weight: 600; }
   .progress-text { color: var(--text-secondary); }
   .progress-pct { color: var(--accent); font-variant-numeric: tabular-nums; }
+  .progress-track { height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #2563eb, #3b82f6); border-radius: 999px; transition: width .2s ease; }
+  .progress-fill.is-done { background: var(--success); }
 
-  .progress-track {
-    height: 6px;
-    background: var(--border);
-    border-radius: 999px;
-    overflow: hidden;
-  }
-
-  .progress-fill {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, #2563eb, #3b82f6);
-    border-radius: 999px;
-    transition: width .2s ease;
-  }
-
-  .progress-fill.is-done {
-    background: var(--success);
-  }
-
-  .manual-link {
-    display: none;
-    margin-top: 8px;
-    font-size: 12px;
-    color: var(--muted);
-  }
-
+  .manual-link { display: none; margin-top: 8px; font-size: 12px; color: var(--muted); }
   .manual-link.show { display: block; }
-
-  .manual-link a {
-    color: var(--accent);
-    font-weight: 600;
-    text-decoration: none;
-  }
-
+  .manual-link a { color: var(--accent); font-weight: 600; text-decoration: none; }
   .manual-link a:hover { text-decoration: underline; }
 
-  /* Trust badges */
-  .trust-row {
-    margin-top: 14px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px 18px;
-    font-size: 12px;
-    color: var(--muted);
-  }
+  .trust-row { margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; font-size: 12px; color: var(--muted); }
+  .trust-item { display: inline-flex; align-items: center; gap: 5px; }
+  .trust-item svg { width: 14px; height: 14px; color: var(--success); }
 
-  .trust-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-  }
-
-  .trust-item svg {
-    width: 14px;
-    height: 14px;
-    color: var(--success);
-  }
-
-  /* Section cards */
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 20px;
-    box-shadow: var(--shadow-sm);
-  }
-
-  .section-title {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-bottom: 14px;
-  }
-
-  /* Sidebar: Details + Help card */
-  .sidebar {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .details-card {
-    padding: 0;
-    overflow: hidden;
-  }
-
-  .details-header {
-    padding: 16px 20px 12px;
-    border-bottom: 1px solid var(--border);
-  }
-
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm); }
+  .section-title { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 14px; }
+  .sidebar { display: flex; flex-direction: column; gap: 16px; }
+  .details-card { padding: 0; overflow: hidden; }
+  .details-header { padding: 16px 20px 12px; border-bottom: 1px solid var(--border); }
   .details-header .section-title { margin-bottom: 0; }
-
-  .row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 12px 20px;
-    font-size: 13.5px;
-    border-bottom: 1px solid var(--border);
-  }
-
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; font-size: 13.5px; border-bottom: 1px solid var(--border); }
   .row:last-child { border-bottom: none; }
   .row .label { color: var(--muted); }
-  .row .value {
-    font-weight: 600;
-    color: var(--text);
-    text-align: right;
-    font-variant-numeric: tabular-nums;
-  }
+  .row .value { font-weight: 600; color: var(--text); text-align: right; font-variant-numeric: tabular-nums; }
 
-  .guide-card {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    text-decoration: none;
-    color: inherit;
-    padding: 16px 18px;
-    transition: border-color .15s, background .15s, transform .1s;
-  }
-
-  .guide-card:hover {
-    border-color: var(--accent-border);
-    background: var(--accent-soft);
-  }
-
-  .guide-icon {
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-    background: var(--accent-soft);
-    border: 1px solid var(--accent-border);
-    color: var(--accent);
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-  }
-
+  .guide-card { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; padding: 16px 18px; transition: border-color .15s, background .15s; }
+  .guide-card:hover { border-color: var(--accent-border); background: var(--accent-soft); }
+  .guide-icon { width: 38px; height: 38px; border-radius: 10px; background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent); display: grid; place-items: center; flex-shrink: 0; }
   .guide-icon svg { width: 18px; height: 18px; }
-
   .guide-body { min-width: 0; flex: 1; }
   .guide-title { font-size: 13.5px; font-weight: 700; color: var(--text); }
   .guide-desc { font-size: 12px; color: var(--muted); line-height: 1.4; }
-
   .guide-arrow { color: var(--muted); flex-shrink: 0; }
   .guide-arrow svg { width: 16px; height: 16px; }
 
-  /* Features grid */
-  .features-grid {
-    list-style: none;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-
-  .feature-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 11px 12px;
-    border-radius: var(--radius-sm);
-    background: var(--surface-soft);
-    border: 1px solid var(--border);
-    font-size: 13.5px;
-    color: var(--text-secondary);
-    font-weight: 500;
-  }
-
-  .feature-check {
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: var(--accent-soft);
-    color: var(--accent);
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-  }
-
+  .features-grid { list-style: none; display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .feature-item { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: var(--radius-sm); background: var(--surface-soft); border: 1px solid var(--border); font-size: 13.5px; color: var(--text-secondary); font-weight: 500; }
+  .feature-check { width: 22px; height: 22px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; flex-shrink: 0; }
   .feature-check svg { width: 13px; height: 13px; }
 
-  /* Warning callout */
-  .warning {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 15px 18px;
-    background: var(--warn-bg);
-    border: 1px solid var(--warn-border);
-    border-radius: var(--radius-md);
-    font-size: 13px;
-    color: var(--warn-text);
-    line-height: 1.55;
-  }
-
-  .warning svg {
-    width: 18px;
-    height: 18px;
-    color: var(--warn-icon);
-    flex-shrink: 0;
-    margin-top: 2px;
-  }
-
+  .warning { display: flex; align-items: flex-start; gap: 12px; padding: 15px 18px; background: var(--warn-bg); border: 1px solid var(--warn-border); border-radius: var(--radius-md); font-size: 13px; color: var(--warn-text); line-height: 1.55; }
+  .warning svg { width: 18px; height: 18px; color: var(--warn-icon); flex-shrink: 0; margin-top: 2px; }
   .warning strong { font-weight: 700; }
 
-  footer {
-    text-align: center;
-    font-size: 12px;
-    color: var(--muted);
-    padding: 20px 16px 32px;
-    border-top: 1px solid var(--border);
-    background: var(--surface);
-  }
+  footer { text-align: center; font-size: 12px; color: var(--muted); padding: 20px 16px 32px; border-top: 1px solid var(--border); background: var(--surface); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-  :focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-
-  /* Side-by-side buttons on wider mobile/tablet */
   @media (min-width: 520px) {
     .cta-group { flex-direction: row; }
     .btn-primary { flex: 1.5; }
@@ -677,10 +313,8 @@
     .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
-  /* Desktop 2-column layout matching tutorial.html */
   @media (min-width: 840px) {
     main { padding: 36px 24px 64px; }
-
     .page-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr) 310px;
@@ -688,32 +322,10 @@
       gap: 20px 28px;
       align-items: start;
     }
-
-    .file-card {
-      grid-column: 1;
-      grid-row: 1;
-      padding: 28px;
-    }
-
-    .features-card {
-      grid-column: 1;
-      grid-row: 2;
-      padding: 24px;
-    }
-
-    .warning {
-      grid-column: 1;
-      grid-row: 3;
-      align-self: start;
-    }
-
-    .sidebar {
-      grid-column: 2;
-      grid-row: 1 / 4;
-      position: sticky;
-      top: 84px;
-    }
-
+    .file-card { grid-column: 1; grid-row: 1; padding: 28px; }
+    .features-card { grid-column: 1; grid-row: 2; padding: 24px; }
+    .warning { grid-column: 1; grid-row: 3; align-self: start; }
+    .sidebar { grid-column: 2; grid-row: 1 / 4; position: sticky; top: 84px; }
     .file-info h1 { font-size: 22px; }
   }
 
@@ -724,17 +336,8 @@
     .file-card { padding: 20px; }
     .file-icon { width: 58px; height: 58px; border-radius: 14px; }
     .file-info h1 { font-size: 16.5px; }
-    .meta-strip {
-      grid-template-columns: 1fr;
-      gap: 8px;
-      padding: 12px;
-    }
-    .meta-item + .meta-item {
-      border-left: none;
-      border-top: 1px solid var(--border);
-      padding-left: 0;
-      padding-top: 8px;
-    }
+    .meta-strip { grid-template-columns: 1fr; gap: 8px; padding: 12px; }
+    .meta-item + .meta-item { border-left: none; border-top: 1px solid var(--border); padding-left: 0; padding-top: 8px; }
   }
 </style>
 </head>
@@ -746,29 +349,20 @@
       <span class="brand-mark" aria-hidden="true">J</span>
       <span>Jester Project <span class="brand-sub">/ Download</span></span>
     </a>
-    <nav class="header-links" aria-label="Navigasi utama">
-      <a href="/tutorial.html" class="nav-pill">Tutorial</a>
-      <a href="/admin.html" class="nav-pill nav-pill--quiet">Admin</a>
-    </nav>
+    <a href="/tutorial.html" class="nav-pill">Tutorial</a>
   </div>
 </header>
 
 <main>
   <div class="page-grid">
-
-    <!-- Main Hero File Card -->
     <section class="file-card" aria-label="Unduh aplikasi">
       <div class="file-head">
         <div class="file-icon" id="fileIconBox">
-          <img
-            id="appIconImg"
-            src="https://cdnn.ikyyxd.my.id/storage/5c4459c302f310606f193a41af8d42a8.webp?preview=true"
-            alt="Ikon Jester Project"
-          >
+          <span class="file-icon-fallback" aria-hidden="true">J</span>
         </div>
         <div class="file-info">
           <div class="badge-row">
-            <span class="pill pill-version"><span class="pill-dot"></span>APK • v42.0.5</span>
+            <span class="pill pill-version"><span class="pill-dot"></span><span id="versionBadge">APK • v42.0.5</span></span>
             <span class="pill pill-verified">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
               Terverifikasi
@@ -788,21 +382,21 @@
         <div class="meta-item">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
           <div>
-            <div class="meta-val">34.39 MB</div>
+            <div class="meta-val" id="statSize">34.39 MB</div>
             <div class="meta-lbl">Ukuran file</div>
           </div>
         </div>
         <div class="meta-item">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
           <div>
-            <div class="meta-val">19 Des 2026</div>
+            <div class="meta-val" id="statDateShort">19 Des 2026</div>
             <div class="meta-lbl">Diperbarui</div>
           </div>
         </div>
         <div class="meta-item">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <div>
-            <div class="meta-val">12,458</div>
+            <div class="meta-val" id="statDownloads">12,458</div>
             <div class="meta-lbl">Total unduhan</div>
           </div>
         </div>
@@ -850,7 +444,7 @@
             <div class="progress-fill" id="progressFill"></div>
           </div>
           <div class="manual-link" id="manualLink">
-            Jika unduhan tidak mulai otomatis, <a href="/Jester-Project-v42.0.5.apk" download="Jester-Project-v42.0.5.apk">klik di sini</a>.
+            Jika unduhan tidak mulai otomatis, <a id="manualDownloadAnchor" href="/Jester-Project-v42.0.5.apk" download="Jester-Project-v42.0.5.apk">klik di sini</a>.
           </div>
         </div>
 
@@ -871,16 +465,15 @@
       </div>
     </section>
 
-    <!-- Sidebar: File Details + Quick Tutorial Link -->
     <aside class="sidebar" aria-label="Informasi file">
       <div class="card details-card">
         <div class="details-header">
           <h2 class="section-title">Detail File</h2>
         </div>
-        <div class="row"><span class="label">Versi</span><span class="value">42.0.5</span></div>
-        <div class="row"><span class="label">Ukuran</span><span class="value">34.39 MB</span></div>
-        <div class="row"><span class="label">Min. Android</span><span class="value">7.0</span></div>
-        <div class="row"><span class="label">Terakhir Update</span><span class="value">19 Desember 2026</span></div>
+        <div class="row"><span class="label">Versi</span><span class="value" id="detailVersion">42.0.5</span></div>
+        <div class="row"><span class="label">Ukuran</span><span class="value" id="detailSize">34.39 MB</span></div>
+        <div class="row"><span class="label">Min. Android</span><span class="value" id="detailMinAndroid">7.0</span></div>
+        <div class="row"><span class="label">Terakhir Update</span><span class="value" id="detailDateLong">19 Desember 2026</span></div>
       </div>
 
       <a href="/tutorial.html" class="card guide-card">
@@ -897,7 +490,6 @@
       </a>
     </aside>
 
-    <!-- Features Card -->
     <section class="card features-card" aria-label="Daftar fitur">
       <h2 class="section-title">Fitur</h2>
       <ul class="features-grid">
@@ -928,7 +520,6 @@
       </ul>
     </section>
 
-    <!-- Warning Callout -->
     <div class="warning" role="note">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
@@ -939,23 +530,50 @@
         <strong>Peringatan:</strong> Aktifkan opsi "Install from unknown sources" di pengaturan Android sebelum memasang APK. Pastikan mengunduh hanya dari sumber resmi.
       </div>
     </div>
-
   </div>
 </main>
 
 <footer>© 2026 Jester Project</footer>
 
 <script>
-  const APK_URL = "/Jester-Project-v42.0.5.apk";
-  const APK_FILENAME = "Jester-Project-v42.0.5.apk";
+  const APP_CONFIG = {
+    apkFilename: "Jester-Project-v42.0.5.apk",
+    apkUrl: "/Jester-Project-v42.0.5.apk",
+    version: "42.0.5",
+    fileSize: "34.39 MB",
+    minAndroid: "7.0",
+    updatedShort: "19 Des 2026",
+    updatedLong: "19 Desember 2026",
+    downloadsLabel: "12,458",
+    iconUrl: "https://cdnn.ikyyxd.my.id/storage/5c4459c302f310606f193a41af8d42a8.webp?preview=true"
+  };
 
-  const appIconImg = document.getElementById('appIconImg');
+  document.getElementById('versionBadge').textContent = `APK • v${APP_CONFIG.version}`;
+  document.getElementById('fileName').textContent = APP_CONFIG.apkFilename;
+  document.getElementById('statSize').textContent = APP_CONFIG.fileSize;
+  document.getElementById('statDateShort').textContent = APP_CONFIG.updatedShort;
+  document.getElementById('statDownloads').textContent = APP_CONFIG.downloadsLabel;
+  document.getElementById('detailVersion').textContent = APP_CONFIG.version;
+  document.getElementById('detailSize').textContent = APP_CONFIG.fileSize;
+  document.getElementById('detailMinAndroid').textContent = APP_CONFIG.minAndroid;
+  document.getElementById('detailDateLong').textContent = APP_CONFIG.updatedLong;
+
+  const manualDownloadAnchor = document.getElementById('manualDownloadAnchor');
+  manualDownloadAnchor.href = APP_CONFIG.apkUrl;
+  manualDownloadAnchor.setAttribute('download', APP_CONFIG.apkFilename);
+
   const fileIconBox = document.getElementById('fileIconBox');
-  appIconImg.addEventListener('error', () => {
-    fileIconBox.innerHTML = '<span class="file-icon-fallback" aria-hidden="true">J</span>';
-  });
+  if (APP_CONFIG.iconUrl) {
+    const img = document.createElement('img');
+    img.src = APP_CONFIG.iconUrl;
+    img.alt = 'Ikon Jester Project';
+    img.addEventListener('error', () => {
+      fileIconBox.innerHTML = '<span class="file-icon-fallback" aria-hidden="true">J</span>';
+    });
+    fileIconBox.innerHTML = '';
+    fileIconBox.appendChild(img);
+  }
 
-  // Copy filename button
   const copyBtn = document.getElementById('copyBtn');
   const copyIcon = document.getElementById('copyIcon');
   const copiedIcon = document.getElementById('copiedIcon');
@@ -964,16 +582,16 @@
   copyBtn.addEventListener('click', async () => {
     let ok = false;
     try {
-      await navigator.clipboard.writeText(APK_FILENAME);
+      await navigator.clipboard.writeText(APP_CONFIG.apkFilename);
       ok = true;
-    } catch (e) {
+    } catch {
       const ta = document.createElement('textarea');
-      ta.value = APK_FILENAME;
+      ta.value = APP_CONFIG.apkFilename;
       ta.style.position = 'fixed';
       ta.style.opacity = '0';
       document.body.appendChild(ta);
       ta.select();
-      try { ok = document.execCommand('copy'); } catch (_) {}
+      try { ok = document.execCommand('copy'); } catch {}
       document.body.removeChild(ta);
     }
     if (!ok) return;
@@ -988,7 +606,6 @@
     }, 1600);
   });
 
-  // Download button state helper (preserves SVG icons)
   const btn = document.getElementById('downloadBtn');
   const btnText = document.getElementById('downloadBtnText');
   const iconDownload = document.getElementById('iconDownload');
@@ -999,7 +616,6 @@
   const text = document.getElementById('progressText');
   const pctEl = document.getElementById('progressPct');
   const manualLink = document.getElementById('manualLink');
-
   let activeTimer = null;
 
   function setBtnState(state, label) {
@@ -1013,8 +629,8 @@
 
   function triggerDownload() {
     const a = document.createElement('a');
-    a.href = APK_URL;
-    a.download = APK_FILENAME;
+    a.href = APP_CONFIG.apkUrl;
+    a.download = APP_CONFIG.apkFilename;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
